@@ -6,6 +6,8 @@ import { rpcProject } from "../../data/site";
 <BaseLayout title="RPC Framework | Rray" description="C++ RPC Framework：Protobuf、muduo、ZooKeeper 服务发现与连接复用。">
 	<main id="main-content" class="page-shell">
 		<div class="breadcrumbs"><a href="/">首页</a> / <a href="/projects/">项目</a> / RPC</div>
+		<div class="detail-layout">
+		<article class="detail-main">
 		<header class="page-heading">
 			<div class="entry-meta"><span>{rpcProject.category}</span><span>核心项目</span></div>
 			<h1>{rpcProject.name}</h1>
@@ -27,6 +29,13 @@ import { rpcProject } from "../../data/site";
 			<h2>实验边界</h2>
 			<p>仓库 README 中记录的压测数据绑定于具体机器、构建参数、并发模型与测试版本。本站不把单次压测数字作为通用性能结论；完整环境、结果和限制以仓库当前 README 为准。</p>
 			<div class="project-links"><a href="https://github.com/Rrrayy/RPC/blob/main/README.md" target="_blank" rel="noreferrer">阅读最新 README 与测试记录</a></div>
+		</div>
+		</article>
+	<aside class="detail-aside" aria-label="项目信息">
+				<div><h2>仓库</h2><a href="https://github.com/Rrrayy/RPC" target="_blank" rel="noreferrer">github.com/Rrrayy/RPC</a></div>
+				<div><h2>技术栈</h2><div class="aside-tags"><span>C++</span><span>Protobuf</span><span>muduo</span><span>ZooKeeper</span><span>TCP</span></div></div>
+				<div><h2>状态</h2><p>可运行实现；压测数字以仓库 README 的环境说明为准</p></div>
+			</aside>
 		</div>
 	</main>
 </BaseLayout>

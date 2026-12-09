@@ -1,28 +1,38 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { priorityProjects } from "../../data/site";
+import { allProjects } from "../../data/site";
 ---
 
-<BaseLayout title="项目 | Rray" description="Rray 的 C++ 系统工程、分布式通信与 Agent 工程项目档案。" active="projects">
+<BaseLayout
+	title="项目 | Rray"
+	description="Rray 的项目档案：EvidenceOps、job-desk、RPC、Cache System 与 Agent Service Lab，涵盖 C++ 服务端系统与 Agent 工程。"
+	active="projects"
+>
 	<main id="main-content" class="page-shell">
 		<header class="page-heading">
+			<p class="eyebrow">{`项目档案 · ${allProjects.length} 个公开项目`}</p>
 			<h1>项目</h1>
-			<p>围绕分布式通信、缓存策略与 Agent 服务工程，保留三项优先项目说明。</p>
+			<p>从网络与并发、分布式通信，到 Agent 的工具边界与运行证据。每个项目都附源码与实现边界说明。</p>
 		</header>
-		<div class="priority-project-list">
-			{priorityProjects.map((project) => (
-				<article class="project-feature">
-					<div class="entry-meta"><span>{project.category}</span></div>
-					<h2>{project.name}</h2>
-					<p>{project.description}</p>
-					<div class="entry-tags">{project.technologies.map((technology) => <span>{technology}</span>)}</div>
-					<div class="project-links">
-						<a href={project.path}>本站项目说明</a>
-						<a href={project.repository} target="_blank" rel="noreferrer">GitHub 源码</a>
-					</div>
-				</article>
+		<ol class="work-list">
+			{allProjects.map((project, index) => (
+				<li class="reveal" style={`--i:${index}`}>
+					<a class="work-item" href={project.path}>
+						<div class="work-item__body">
+							<h3>{project.name}<span class="work-item__arrow" aria-hidden="true">↗</span></h3>
+							<p>{project.summary}</p>
+							<div class="work-item__tags">
+								{project.technologies.map((technology) => <span class="tag">{technology}</span>)}
+							</div>
+						</div>
+						<div class="work-item__meta">
+							<span class="work-item__year">{project.period}</span>
+							<span class:list={["work-item__state", { "is-building": project.building }]}>{project.state}</span>
+						</div>
+					</a>
+				</li>
 			))}
-		</div>
+		</ol>
 		<p class="detail-content project-index-links">
 			<a href="https://github.com/Rrrayy/algorithm-problems" target="_blank" rel="noreferrer">算法记录（175 题，Hot 100 完成 89 题）</a>
 			<a href="https://github.com/Rrrayy?tab=repositories" target="_blank" rel="noreferrer">查看全部公开仓库</a>

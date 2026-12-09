@@ -6,6 +6,8 @@ import { cacheProject } from "../../data/site";
 <BaseLayout title="Cache System | Rray" description="C++17 缓存策略库：七种淘汰策略、固定工作负载对照与实现边界。">
 	<main id="main-content" class="page-shell">
 		<div class="breadcrumbs"><a href="/">首页</a> / <a href="/projects/">项目</a> / Cache System</div>
+		<div class="detail-layout">
+		<article class="detail-main">
 		<header class="page-heading">
 			<div class="entry-meta"><span>{cacheProject.category}</span><span>C++17</span></div>
 			<h1>{cacheProject.name}</h1>
@@ -38,6 +40,13 @@ import { cacheProject } from "../../data/site";
 			<aside class="boundary-note">
 				<h2>当前边界</h2>
 				<p>缓存命中率依赖访问分布。README 也指出当前测试未观察到 Aging 在所测场景中的命中率变化，需要专门构造热点迁移负载继续验证。</p>
+			</aside>
+		</div>
+		</article>
+	<aside class="detail-aside" aria-label="项目信息">
+				<div><h2>仓库</h2><a href="https://github.com/Rrrayy/Cache-System" target="_blank" rel="noreferrer">github.com/Rrrayy/Cache-System</a></div>
+				<div><h2>技术栈</h2><div class="aside-tags"><span>C++17</span><span>模板</span><span>LRU / LFU / ARC</span><span>CMake</span></div></div>
+				<div><h2>状态</h2><p>七种淘汰策略；固定访问序列的单线程对照实验</p></div>
 			</aside>
 		</div>
 	</main>

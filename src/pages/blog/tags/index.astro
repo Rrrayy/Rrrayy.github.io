@@ -10,6 +10,7 @@ const tagCounts = new Map(tags.map((tag) => [tag, sortedArticles.filter((article
 	<main id="main-content" class="page-shell">
 		<div class="breadcrumbs"><a href="/blog/">全部文章</a> / 标签</div>
 		<header class="page-heading">
+			<p class="eyebrow">{`主题索引 · ${tags.length} 个标签`}</p>
 			<h1>标签</h1>
 			<p>从具体技术主题进入相关内容。</p>
 		</header>

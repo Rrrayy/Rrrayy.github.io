@@ -1,6 +1,7 @@
 .claude/
 *.png
 !blog/content/编译器工具链/images/gcc-vs-gpp-error.png
+!public/og.png
 *.bak*
 node_modules/
 dist/

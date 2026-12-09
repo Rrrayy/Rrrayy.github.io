@@ -1,45 +1,179 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import SiteHeader from "../components/SiteHeader.astro";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
 import "../styles/global.css";
 
 const {
-	title = "Rray | C++ 系统工程与 Agent Harness 实践",
-	description = "南京邮电大学计算机科学与技术。记录 C++ 系统工程、分布式通信与 Agent Harness 实践。",
+	title = "Rray · C++ 服务端开发与 Agent 工作流",
+	description = "南京邮电大学计算机科学与技术专业在读。C++ 服务端开发与 Agent 工作流：网络与并发、分布式基础设施、工具边界与运行证据。",
 	active = "home",
 	article = false,
 	showFooter = true
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const isHome = Astro.url.pathname === "/";
+const year = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#f7f8f6" />
+		<meta name="color-scheme" content="dark light" />
+		<meta name="theme-color" content="#0a0b0c" />
 		<meta name="description" content={description} />
+		<meta name="author" content="Rray" />
 		<meta property="og:type" content={article ? "article" : "website"} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonical} />
+		<meta property="og:locale" content="zh_CN" />
+		<meta property="og:image" content="https://rrrayy.github.io/og.png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Rray — Measure. Explain. Improve." />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:image" content="https://rrrayy.github.io/og.png" />
 		<link rel="canonical" href={canonical} />
 		<link rel="icon" type="image/jpeg" href="/avatar.jpg" />
 		<link rel="alternate" type="application/rss+xml" title="Rray 技术文章" href="/rss.xml" />
 		<title>{title}</title>
+		<script is:inline>
+			(() => {
+				document.documentElement.classList.add("js");
+				let saved = null;
+				try {
+					saved = localStorage.getItem("theme");
+				} catch {}
+				const systemLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+				document.documentElement.dataset.theme =
+					saved === "light" || saved === "dark" ? saved : systemLight ? "light" : "dark";
+			})();
+		</script>
+		<ClientRouter />
 	</head>
-	<body class={isHome ? "page-home" : undefined}>
+	<body>
 		<a class="skip-link" href="#main-content">跳到主要内容</a>
 		<SiteHeader active={active} />
 		<slot />
 		{showFooter && (
 			<footer class="site-footer">
-				<span>© {new Date().getFullYear()} Rray</span>
-				<span>南京邮电大学 · 计算机科学与技术</span>
-				<a href="/rss.xml">RSS</a>
+				<div class="wrap">
+					<div class="site-footer__inner">
+						<p class="site-footer__note">
+							南京邮电大学 · 计算机科学与技术。这里记录服务端系统、Agent 工程与学习过程，内容持续更新。
+						</p>
+						<nav class="site-footer__links" aria-label="外部链接">
+							<a href="https://github.com/Rrrayy" target="_blank" rel="noreferrer">GitHub</a>
+							<a href="/blog/">文章</a>
+							<a href="/rss.xml">RSS</a>
+							<a href="mailto:3111937934@qq.com">邮件</a>
+						</nav>
+					</div>
+					<div class="site-footer__bottom">
+						<span>© {year} Rray · Nanjing, China</span>
+						<span>Astro · 静态托管于 GitHub Pages</span>
+					</div>
+				</div>
 			</footer>
 		)}
+		<script>
+			type Theme = "dark" | "light";
+
+			const THEME_KEY = "theme";
+			const media = window.matchMedia("(prefers-color-scheme: light)");
+
+			function savedTheme(): Theme | null {
+				try {
+					const value = localStorage.getItem(THEME_KEY);
+					return value === "light" || value === "dark" ? value : null;
+				} catch {
+					return null;
+				}
+			}
+
+			function applyTheme(theme: Theme) {
+				document.documentElement.dataset.theme = theme;
+				document
+					.querySelector('meta[name="theme-color"]')
+					?.setAttribute("content", theme === "light" ? "#f6f6f3" : "#0a0b0c");
+				document.querySelectorAll<HTMLElement>("[data-theme-toggle]").forEach((btn) => {
+					btn.setAttribute("aria-label", theme === "light" ? "切换到暗色主题" : "切换到亮色主题");
+					btn.setAttribute("aria-pressed", String(theme === "light"));
+				});
+			}
+
+			function setupHeader() {
+				const header = document.querySelector(".site-header");
+				if (!header) return;
+				const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
+				onScroll();
+				window.addEventListener("scroll", onScroll, { passive: true });
+			}
+
+			let revealObserver: IntersectionObserver | undefined;
+
+			function setupReveal() {
+				revealObserver?.disconnect();
+				const items = document.querySelectorAll<HTMLElement>(".reveal:not(.is-in)");
+				if (!items.length) return;
+
+				if (!("IntersectionObserver" in window)) {
+					items.forEach((item) => item.classList.add("is-in"));
+					return;
+				}
+
+				revealObserver = new IntersectionObserver(
+					(entries) => {
+						for (const entry of entries) {
+							if (entry.isIntersecting) {
+								entry.target.classList.add("is-in");
+								revealObserver?.unobserve(entry.target);
+							}
+						}
+					},
+					{ rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+				);
+
+				items.forEach((item) => revealObserver?.observe(item));
+			}
+
+			const boot = (window as unknown as { __rrayBoot?: boolean }).__rrayBoot;
+
+			if (!boot) {
+				(window as unknown as { __rrayBoot?: boolean }).__rrayBoot = true;
+
+				document.addEventListener("click", (event) => {
+					const trigger = (event.target as HTMLElement | null)?.closest("[data-theme-toggle]");
+					if (!trigger) return;
+					const next: Theme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+					try {
+						localStorage.setItem(THEME_KEY, next);
+					} catch {}
+					applyTheme(next);
+				});
+
+				// until the visitor picks a theme, keep following the OS
+				media.addEventListener("change", () => {
+					if (!savedTheme()) applyTheme(media.matches ? "light" : "dark");
+				});
+
+				document.addEventListener("astro:page-load", () => {
+					applyTheme((document.documentElement.dataset.theme as Theme) ?? "dark");
+					setupHeader();
+					setupReveal();
+				});
+			}
+
+			applyTheme((document.documentElement.dataset.theme as Theme) ?? "dark");
+
+			if (document.readyState !== "loading") {
+				setupHeader();
+				setupReveal();
+			}
+		</script>
 	</body>
 </html>

@@ -1,0 +1,176 @@
+---
+import { Image } from "astro:assets";
+import jobsShot from "../assets/demo/jobs.webp";
+import boardShot from "../assets/demo/board.webp";
+import todayShot from "../assets/demo/today.webp";
+import applicationShot from "../assets/demo/application.webp";
+
+const slides = [
+	{
+		key: "jobs",
+		label: "岗位池",
+		hint: "11 个招聘源",
+		caption: "岗位池：多源汇总岗位与 JD，按方向、届别和城市筛选",
+		src: jobsShot,
+		alt: "Job Desk 岗位池：左侧筛选栏与岗位列表",
+		width: 1440,
+		height: 795
+	},
+	{
+		key: "board",
+		label: "投递看板",
+		hint: "状态泳道",
+		caption: "投递看板：从收件箱到 Offer，每条投递的进展一目了然",
+		src: boardShot,
+		alt: "Job Desk 投递看板：按状态分列的泳道视图",
+		width: 1450,
+		height: 540
+	},
+	{
+		key: "today",
+		label: "今天",
+		hint: "待办 · 沉默",
+		caption: "今天：待办、面试安排与沉默岗位提醒，收口到一天的清单",
+		src: todayShot,
+		alt: "Job Desk 今天页：待办与沉默岗位提醒",
+		width: 1440,
+		height: 795
+	},
+	{
+		key: "application",
+		label: "投递记录",
+		hint: "事件轨迹",
+		caption: "投递记录：绑定当时的简历快照，事后可回查、可下载 PDF",
+		src: applicationShot,
+		alt: "Job Desk 投递记录：岗位详情、投递轨迹与简历快照",
+		width: 1440,
+		height: 795
+	}
+];
+---
+
+<div class="demo" data-demo role="group" aria-label="job-desk 界面预览">
+	<div class="demo__chrome">
+		<div class="demo__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+		<div class="demo__name">Job Desk <span>v3.4.2</span></div>
+		<div class="demo__local">本地优先 · 数据只在本机</div>
+	</div>
+
+	<div class="demo__tabs" role="tablist" aria-label="Job Desk 界面预览">
+		{slides.map((slide, index) => (
+			<button
+				class="demo__tab"
+				type="button"
+				role="tab"
+				id={`demo-tab-${slide.key}`}
+				aria-controls={`demo-panel-${slide.key}`}
+				aria-selected={index === 0 ? "true" : "false"}
+				data-demo-tab={slide.key}
+			>
+				{slide.label}
+				<span>{slide.hint}</span>
+			</button>
+		))}
+	</div>
+
+	<div class="demo__stage">
+		{slides.map((slide, index) => (
+			<div
+				class:list={["demo__slide", { "is-active": index === 0 }]}
+				id={`demo-panel-${slide.key}`}
+				role="tabpanel"
+				aria-labelledby={`demo-tab-${slide.key}`}
+				data-demo-slide={slide.key}
+				data-demo-caption={slide.caption}
+			>
+				<Image
+					src={slide.src}
+					alt={slide.alt}
+					width={slide.width}
+					height={slide.height}
+					widths={[720, 1024, 1440]}
+					sizes="(max-width: 720px) 92vw, 1024px"
+					format="webp"
+					quality={82}
+					loading={index === 0 ? "eager" : "lazy"}
+					decoding="async"
+				/>
+			</div>
+		))}
+	</div>
+
+	<div class="demo__caption">
+		<p data-demo-caption>{slides[0].caption}</p>
+		<span class="demo__note">示例数据 · 虚构岗位</span>
+	</div>
+</div>
+
+<script>
+	const INTERVAL = 6200;
+	const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+	function initDemo() {
+		const root = document.querySelector<HTMLElement>("[data-demo]");
+		if (!root || root.dataset.ready === "true") return;
+		root.dataset.ready = "true";
+
+		const tabs = [...root.querySelectorAll<HTMLButtonElement>("[data-demo-tab]")];
+		const panels = [...root.querySelectorAll<HTMLElement>("[data-demo-slide]")];
+		const caption = root.querySelector<HTMLElement>(".demo__caption p");
+
+		let active = 0;
+		let timer: number | undefined;
+
+		const show = (index: number) => {
+			active = (index + panels.length) % panels.length;
+			tabs.forEach((tab, i) => tab.setAttribute("aria-selected", String(i === active)));
+			panels.forEach((panel, i) => panel.classList.toggle("is-active", i === active));
+			if (caption) caption.textContent = panels[active].dataset.demoCaption ?? "";
+		};
+
+		const stop = () => {
+			if (timer) window.clearInterval(timer);
+			timer = undefined;
+		};
+
+		const start = () => {
+			stop();
+			if (reduceMotion.matches) return;
+			timer = window.setInterval(() => show(active + 1), INTERVAL);
+		};
+
+		tabs.forEach((tab, index) => {
+			tab.addEventListener("click", () => {
+				show(index);
+				start();
+			});
+
+			// 方向键在标签间移动，与原生 tablist 行为一致
+			tab.addEventListener("keydown", (event) => {
+				if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+				event.preventDefault();
+				const step = event.key === "ArrowRight" ? 1 : -1;
+				const next = (index + step + tabs.length) % tabs.length;
+				show(next);
+				tabs[next].focus();
+				start();
+			});
+		});
+
+		root.addEventListener("mouseenter", stop);
+		root.addEventListener("mouseleave", start);
+		root.addEventListener("focusin", stop);
+		root.addEventListener("focusout", start);
+
+		show(0);
+		start();
+
+		document.addEventListener("visibilitychange", () => {
+			if (document.hidden) stop();
+			else start();
+		});
+	}
+
+	initDemo();
+	document.addEventListener("astro:page-load", initDemo);
+</script>

@@ -10,6 +10,7 @@ const tags = [...new Set(sortedArticles.flatMap((article) => article.tags))];
 <BaseLayout title="文章 | Rray" description="C++ 系统工程、分布式通信、Linux 与 Agent 后端实践文章。" active="blog">
 	<main id="main-content" class="page-shell">
 		<header class="page-heading">
+			<p class="eyebrow">{`笔记归档 · ${sortedArticles.length} 篇`}</p>
 			<h1>文章</h1>
 			<p>仅收录已公开发布的文章。按主题浏览，或搜索标题与摘要。</p>
 		</header>

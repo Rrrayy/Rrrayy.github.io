@@ -6,6 +6,8 @@ import { evidenceOps } from "../../data/site";
 <BaseLayout title="EvidenceOps | Rray" description="EvidenceOps：面向软件故障诊断的开源本机工作台，围绕 Harness 组织 Agent Run、受控工具与可追溯证据。">
 	<main id="main-content" class="page-shell">
 		<div class="breadcrumbs"><a href="/">首页</a> / 正在开发</div>
+		<div class="detail-layout">
+		<article class="detail-main">
 		<header class="page-heading">
 			<div class="entry-meta"><span>{evidenceOps.category}</span><span class="status-mark">{evidenceOps.status}</span></div>
 			<h1>{evidenceOps.name}</h1>
@@ -39,6 +41,13 @@ import { evidenceOps } from "../../data/site";
 			<aside class="boundary-note">
 				<h2>当前范围</h2>
 				<p>项目仍在开发中，目前定位于本机、单租户和单 API worker。远程身份认证、多用户授权、分布式协调、通用客户数据源管理尚未实现；Inno Setup 配置也尚未验收为可发布安装包。LangGraph 与 LangSmith 集成仍处于学习和验证阶段。</p>
+			</aside>
+		</div>
+		</article>
+	<aside class="detail-aside" aria-label="项目信息">
+				<div><h2>仓库</h2><a href="https://github.com/Rrrayy/EvidenceOps" target="_blank" rel="noreferrer">github.com/Rrrayy/EvidenceOps</a></div>
+				<div><h2>技术栈</h2><div class="aside-tags"><span>Python</span><span>FastAPI</span><span>Next.js</span><span>C++20</span><span>SQLite</span><span>PostgreSQL</span><span>SSE</span></div></div>
+				<div><h2>状态</h2><p>开发中 · 本机单租户，单 API worker</p></div>
 			</aside>
 		</div>
 	</main>

@@ -1,135 +1,199 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { capabilities, evidenceOps, jobDesk, learningFocus, priorityProjects, profile, updateLog } from "../data/site";
+import JobDeskPreview from "../components/JobDeskPreview.astro";
+import avatar from "../assets/avatar.jpg";
+import { allProjects, featuredWork, now, openSource, profile, stack } from "../data/site";
 import { sortedArticles, articleDate } from "../lib/articles";
 
-const latestArticles = sortedArticles.slice(0, 4);
+const latestArticles = sortedArticles.slice(0, 5);
 ---
 
-<BaseLayout active="home" showFooter={false}>
-	<main id="main-content" class="home-shell">
-		<div class="home-layout">
-			<aside class="profile-panel" aria-label="个人信息与技术栈">
-				<div class="profile-top">
-					<img class="profile-avatar" src="/avatar.jpg" width="76" height="76" alt="Rray 的头像" />
-					<div>
-						<h1>{profile.name}</h1>
-						<p>{profile.university}</p>
+<BaseLayout active="home">
+	<main id="main-content">
+		<section class="hero wrap">
+			<div class="hero__grid">
+				<div class="hero__intro">
+					<p class="eyebrow">南京，中国 · 在读</p>
+					<h1 class="reveal">Measure<i>.</i> Explain<i>.</i> Improve<i>.</i></h1>
+					<div class="identity reveal" style="--i:1">
+						<p class="identity__school">南京邮电大学计算机科学与技术专业在读</p>
+						<p class="identity__focus">
+							<span>C++ 服务端开发</span>
+							<span class="identity__sep" aria-hidden="true">—</span>
+							<span>Agent 工作流</span>
+						</p>
+					</div>
+					<div class="hero__actions reveal" style="--i:2">
+						<a class="btn btn--primary" href="https://github.com/Rrrayy" target="_blank" rel="noreferrer">
+							GitHub
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+						</a>
+						<a class="btn" href="mailto:3111937934@qq.com">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v11H4z" /><path d="m4.5 7 7.5 6 7.5-6" /></svg>
+							邮箱
+						</a>
+						<a class="btn" href="/blog/">文章 <span class="mono" style="color:var(--faint)">{sortedArticles.length}</span></a>
 					</div>
 				</div>
-				<p class="profile-positioning">{profile.positioning}</p>
-				<section class="profile-section" aria-labelledby="capability-heading">
-					<h2 id="capability-heading">技术栈</h2>
-					<div class="capability-list">
-						{capabilities.map((group) => (
-							<div class="capability-group">
-								<h3>{group.name}</h3>
-								<p>{group.items.join(" · ")}</p>
-							</div>
-						))}
+
+				<aside class="profile-card reveal" style="--i:2" aria-label="个人概况">
+					<div class="profile-card__top">
+						<Image
+							class="profile-card__avatar"
+							src={avatar}
+							width={104}
+							height={104}
+							format="webp"
+							quality={82}
+							alt="Rray 的头像"
+						/>
+						<div>
+							<div class="profile-card__name">{profile.name}</div>
+							<div class="profile-card__sub">@{profile.handle}</div>
+						</div>
 					</div>
-					<p class="focus-line" aria-label="当前实践与学习重点">
-						{learningFocus.map((focus) => <span>{focus}</span>)}
-						<a href="https://github.com/Rrrayy/Study-Lang-family" target="_blank" rel="noreferrer" title="LangChain、LangGraph 与 LangSmith 学习记录">学习记录</a>
-					</p>
-				</section>
-				<div class="profile-contacts" aria-label="联系方式">
-					<a class="contact-icon" href={`mailto:${profile.email}`} aria-label={`邮件：${profile.email}`} title={`邮件：${profile.email}`}>
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v11H4z"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>
-						<span class="visually-hidden">邮箱</span>
-					</a>
-					<a class="contact-icon" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub：Rrrayy" title="GitHub：Rrrayy">
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.2 1.3-4.2-2.1-5.9-2.5M14.9 21v-3.2a2.8 2.8 0 0 0-.8-2.2c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1-.3-3.3 1.3a11.5 11.5 0 0 0-6 0C6.6 2.7 5.6 3 5.6 3a4.4 4.4 0 0 0-.1 3.3 4.7 4.7 0 0 0-1.3 3.3c0 4.7 2.8 5.7 5.5 6a2.8 2.8 0 0 0-.8 2.2V21"/></svg>
-						<span class="visually-hidden">GitHub</span>
-					</a>
-					<a class="contact-icon contact-csdn" href={profile.csdn} target="_blank" rel="noreferrer" aria-label="CSDN 博客：rr666888" title="CSDN 博客：rr666888">
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.8 7.1a7 7 0 1 0 0 9.8"/><path d="M19.5 8.5v7M19.5 9.2c0-1.4-4.2-1.4-4.2.3v4.3c0 1.4 4.2 1.4 4.2-.2"/><path d="M8.5 12h3"/></svg>
-						<span class="visually-hidden">CSDN 博客</span>
-					</a>
+					<dl class="profile-facts">
+						<div><dt>坐标</dt><dd>{profile.location}</dd></div>
+						<div><dt>文章</dt><dd>{sortedArticles.length} 篇技术笔记</dd></div>
+						<div><dt>项目</dt><dd>{allProjects.length} 个公开项目</dd></div>
+						<div><dt>开源</dt><dd>{openSource.pulls.length} 个 PR 合入 ATS</dd></div>
+						<div><dt>状态</dt><dd><span class="status-mark">开发 2048 AI 小游戏</span></dd></div>
+					</dl>
+					<p class="profile-card__note">{profile.shortBio}</p>
+				</aside>
+			</div>
+		</section>
+
+		<div class="wrap">
+			<section class="section" id="demo" aria-labelledby="demo-heading">
+				<div class="section__head reveal">
+					<span class="section__index">01</span>
+					<h2 id="demo-heading">演示</h2>
+					<span class="section__en">Live demo</span>
+					<a class="section__more" href="/applications/job-desk/">job-desk 项目 →</a>
 				</div>
-			</aside>
+				<div class="reveal">
+					<JobDeskPreview />
+				</div>
+			</section>
 
-			<div class="home-stream">
-				<p class="stream-intro">围绕 Run 生命周期、工具边界、上下文预算与运行评测，构建可检查、可回放的 Agent 系统。</p>
-
-				<section class="stream-section" aria-labelledby="application-heading">
-					<div class="stream-heading">
-						<h2 id="application-heading">已落地应用</h2>
-						<div class="stream-heading-links">
-							<a href="/applications/job-desk/">项目说明</a>
-							<a href={jobDesk.release} target="_blank" rel="noreferrer">下载 {jobDesk.releaseVersion}</a>
-						</div>
-					</div>
-					<a class="featured-entry" href="/applications/job-desk/">
-						<div class="entry-meta"><span>{jobDesk.category}</span><span>已发布 · {jobDesk.releaseVersion}</span></div>
-						<h3 class="entry-title">{jobDesk.name}</h3>
-						<p class="entry-description">投递、跟进与面试复盘的本地工作台。</p>
-						<div class="entry-tags">{jobDesk.technologies.slice(0, 3).map((technology) => <span>{technology}</span>)}</div>
-					</a>
-				</section>
-
-				<section class="stream-section" aria-labelledby="building-heading">
-					<div class="stream-heading">
-						<h2 id="building-heading">正在开发</h2>
-						<div class="stream-heading-links">
-							<a href="/projects/evidenceops/">项目说明</a>
-							<a href={evidenceOps.repository} target="_blank" rel="noreferrer">GitHub 源码</a>
-						</div>
-					</div>
-					<a class="featured-entry evidence-entry" href="/projects/evidenceops/">
-						<div class="entry-meta"><span>{evidenceOps.category}</span><span class="status-mark">{evidenceOps.status}</span></div>
-						<h3 class="entry-title">{evidenceOps.name}</h3>
-						<p class="entry-description">{evidenceOps.description}</p>
-						<div class="entry-tags">{evidenceOps.technologies.slice(0, 4).map((technology) => <span>{technology}</span>)}</div>
-					</a>
-				</section>
-
-				<section class="stream-section" aria-labelledby="projects-heading">
-					<div class="stream-heading">
-						<h2 id="projects-heading">优先项目</h2>
-						<a href="/projects/">查看项目档案</a>
-					</div>
-					<div class="home-projects">
-						{priorityProjects.map((project) => (
-							<a class="home-project" href={project.path}>
-								<div class="entry-meta"><span>{project.category}</span><span>项目说明</span></div>
-								<h3 class="entry-title">{project.name}</h3>
-								<p class="entry-description">{project.description}</p>
-								<div class="entry-tags">{project.technologies.slice(0, 3).map((technology) => <span>{technology}</span>)}</div>
+			<section class="section" id="work" aria-labelledby="work-heading">
+				<div class="section__head reveal">
+					<span class="section__index">02</span>
+					<h2 id="work-heading">项目</h2>
+					<span class="section__en">Selected work</span>
+					<a class="section__more" href="/projects/">全部项目 →</a>
+				</div>
+				<ol class="work-list">
+					{featuredWork.map((work, index) => (
+						<li class="reveal" style={`--i:${index}`}>
+							<a class="work-item" href={work.path}>
+								<div class="work-item__body">
+									<h3>{work.name}<span class="work-item__arrow" aria-hidden="true">↗</span></h3>
+									<p>{work.summary}</p>
+									<div class="work-item__tags">
+										{work.technologies.map((tech) => <span class="tag">{tech}</span>)}
+									</div>
+								</div>
+								<div class="work-item__meta">
+									<span class="work-item__year">{work.period}</span>
+									<span class:list={["work-item__state", { "is-building": work.status === "building" }]}>
+										{work.statusLabel}
+									</span>
+								</div>
 							</a>
-						))}
-					</div>
-				</section>
+						</li>
+					))}
+				</ol>
+			</section>
 
-				<section class="stream-section" aria-labelledby="update-heading">
-					<div class="stream-heading"><h2 id="update-heading">最近更新</h2></div>
-					<div class="update-line">
-						<time datetime={updateLog.date}>{updateLog.date.replaceAll("-", ".")}</time>
-						<div><strong>{updateLog.title}</strong><p>{updateLog.description}</p></div>
+			<section class="section" id="oss" aria-labelledby="oss-heading">
+				<div class="section__head reveal">
+					<span class="section__index">03</span>
+					<h2 id="oss-heading">开源</h2>
+					<span class="section__en">Open source</span>
+					<a class="section__more" href="https://github.com/Rrrayy?tab=repositories" target="_blank" rel="noreferrer">GitHub 仓库 →</a>
+				</div>
+				<article class="oss-card reveal">
+					<div class="oss-card__main">
+						<p class="oss-card__repo">
+							<a href="https://github.com/apache/trafficserver" target="_blank" rel="noreferrer">
+								apache / <b>trafficserver</b>
+							</a>
+						</p>
+						<h3 class="oss-card__title">{openSource.title}</h3>
+						<p class="oss-card__meta">{openSource.detail}</p>
 					</div>
-				</section>
+					<div class="oss-card__side">
+						<span class="oss-card__repo-label">Apache 顶级项目</span>
+						<div class="oss-card__pulls">
+							{openSource.pulls.map((pull) => (
+								<a class="tag" href={pull.url} target="_blank" rel="noreferrer">PR {pull.id}</a>
+							))}
+						</div>
+						<span class="oss-card__version">merged · v11.0.0</span>
+					</div>
+				</article>
+				<p class="oss-note reveal">
+					另有 <b>job-desk</b>、<b>RPC</b>、<b>Cache System</b> 与
+					<b>Study-Lang-family</b> 等公开仓库，均已开源在 GitHub。
+				</p>
+			</section>
 
-				<section class="stream-section" aria-labelledby="writing-heading">
-					<div class="stream-heading">
-						<h2 id="writing-heading">最近文章</h2>
-						<a href="/blog/">全部 {sortedArticles.length} 篇</a>
-					</div>
-					<div class="writing-list">
-						{latestArticles.map((article) => (
-							<a class="writing-row" href={`/blog/${article.slug}/`}>
+			<section class="section" id="notes" aria-labelledby="notes-heading">
+				<div class="section__head reveal">
+					<span class="section__index">04</span>
+					<h2 id="notes-heading">笔记</h2>
+					<span class="section__en">Notes</span>
+					<a class="section__more" href="/blog/">全部 {sortedArticles.length} 篇 →</a>
+				</div>
+				<ul class="note-list">
+					{latestArticles.map((article, index) => (
+						<li class="reveal" style={`--i:${index}`}>
+							<a class="note-row" href={`/blog/${article.slug}/`}>
 								<time datetime={article.date.slice(0, 10)}>{articleDate(article.date)}</time>
 								<strong>{article.title}</strong>
-								<span class="writing-category">{article.category}</span>
+								<span class="note-row__cat">{article.category}</span>
 							</a>
-						))}
-					</div>
-				</section>
-			<footer class="home-stream-footer">
-				<span>© {new Date().getFullYear()} Rray</span>
-				<span>南京邮电大学 · 计算机科学与技术</span>
-				<a href="/rss.xml">RSS</a>
-			</footer>
-			</div>
+						</li>
+					))}
+				</ul>
+			</section>
+
+			<section class="section" id="stack" aria-labelledby="stack-heading">
+				<div class="section__head reveal">
+					<span class="section__index">05</span>
+					<h2 id="stack-heading">技术栈</h2>
+					<span class="section__en">Stack</span>
+				</div>
+				<dl class="stack-grid reveal">
+					{stack.map((group) => (
+						<div class="stack-group">
+							<dt>{group.group}</dt>
+							<dd>{group.items}</dd>
+						</div>
+					))}
+				</dl>
+			</section>
+
+			<section class="section" id="now" aria-labelledby="now-heading">
+				<div class="section__head reveal">
+					<span class="section__index">06</span>
+					<h2 id="now-heading">{now.label}</h2>
+					<span class="section__en">Now</span>
+				</div>
+				<dl class="now-grid reveal">
+					{now.items.map((item) => (
+						<div>
+							<dt>{item.k}</dt>
+							<dd>{item.v}</dd>
+						</div>
+					))}
+				</dl>
+				<p class="epigraph reveal">Go one layer deeper than you need to.</p>
+				<p class="now-note reveal">{now.note}</p>
+			</section>
 		</div>
 	</main>
 </BaseLayout>

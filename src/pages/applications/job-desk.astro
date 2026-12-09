@@ -6,7 +6,10 @@ import { jobDesk } from "../../data/site";
 <BaseLayout title="Job Desk | Rray" description="Job Desk 本地求职工作台项目说明、源码与 Release 下载入口。" active="applications">
 	<main id="main-content" class="page-shell">
 		<div class="breadcrumbs"><a href="/">首页</a> / 应用</div>
+		<div class="detail-layout">
+		<article class="detail-main">
 		<header class="page-heading">
+			<p class="eyebrow">应用 · 本地优先 · {jobDesk.releaseVersion}</p>
 			<h1>{jobDesk.name}</h1>
 			<p>把求职过程当作一条可跟踪的工作流。</p>
 		</header>
@@ -30,17 +33,25 @@ import { jobDesk } from "../../data/site";
 			</ul>
 			<h2>运行方式与数据边界</h2>
 			<ul>
-				<li>仓库提供单个 HTML 文件，解压 Release 后可在本地浏览器打开。</li>
-				<li>核心记录无需账号或网站后端，数据保存在当前浏览器；桌面 Chromium 支持可选文件联动。</li>
+				<li>Windows 便携版：下载 Release 的 ZIP，解压后双击「求职工作台.cmd」启动。</li>
+				<li>服务默认监听 127.0.0.1；正式资料保存在本地 <code>v2/data/</code>，也可用 <code>JOBDESK_DATA</code> 指定目录。</li>
 				<li>未配置 AI 时应用不发起外部请求；启用 AI 后，只有经你确认的所选内容会发送给配置的模型服务。</li>
-				<li>更换浏览器或清理站点数据前，先使用应用提供的数据导出能力。</li>
+				<li>换电脑或升级前，先在设置里导出数据包；导入后即可继续使用原有记录。</li>
 			</ul>
 			<h2>获取应用</h2>
-			<p>Release 页面当前发布版本为 {jobDesk.releaseVersion}，包含单文件应用和浏览器扩展等资产。进入 Release 后按 README 的安装说明使用；本网站不托管应用文件。</p>
+			<p>Release 页面当前发布版本为 {jobDesk.releaseVersion}，提供 Windows 便携版 ZIP 与 Ubuntu 24.04 安装包；也可以克隆仓库，用 Node.js 22 直接运行。本网站不托管应用文件。</p>
 			<div class="project-links">
 				<a href={jobDesk.release} target="_blank" rel="noreferrer">打开 {jobDesk.releaseVersion} Release</a>
 				<a href="https://github.com/Rrrayy/job-desk/blob/main/README.md" target="_blank" rel="noreferrer">阅读仓库 README</a>
 			</div>
+		</div>
+		</article>
+	<aside class="detail-aside" aria-label="项目信息">
+				<div><h2>下载</h2><a href="https://github.com/Rrrayy/job-desk/releases/latest" target="_blank" rel="noreferrer">最新 Release · v3.4.2</a></div>
+				<div><h2>仓库</h2><a href="https://github.com/Rrrayy/job-desk" target="_blank" rel="noreferrer">github.com/Rrrayy/job-desk</a></div>
+				<div><h2>技术栈</h2><div class="aside-tags"><span>React</span><span>TypeScript</span><span>Node.js</span><span>本地优先</span></div></div>
+				<div><h2>状态</h2><p>已发布 · 本地优先，数据保存在浏览器</p></div>
+			</aside>
 		</div>
 	</main>
 </BaseLayout>

@@ -6,6 +6,8 @@ import { agentServiceProject } from "../../data/site";
 <BaseLayout title="Agent Service Lab | Rray" description="可测试的 Python Agent 后端：Provider、Agent Loop、受限工具运行时、结构化输出与 SSE。">
 	<main id="main-content" class="page-shell">
 		<div class="breadcrumbs"><a href="/">首页</a> / <a href="/projects/">项目</a> / Agent Service Lab</div>
+		<div class="detail-layout">
+		<article class="detail-main">
 		<header class="page-heading">
 			<div class="entry-meta"><span>{agentServiceProject.category}</span><span>GitHub 公开仓库</span></div>
 			<h1>{agentServiceProject.name}</h1>
@@ -38,6 +40,13 @@ import { agentServiceProject } from "../../data/site";
 			<aside class="boundary-note">
 				<h2>结果边界</h2>
 				<p>测试通过说明代码路径与失败行为符合现有测试，不代表真实模型的诊断准确率。README 记录的测试基线还包含一条 Starlette/httpx 弃用警告，项目后续状态以仓库最新内容为准。</p>
+			</aside>
+		</div>
+		</article>
+	<aside class="detail-aside" aria-label="项目信息">
+				<div><h2>仓库</h2><a href="https://github.com/Rrrayy/ai-python-service-lab" target="_blank" rel="noreferrer">github.com/Rrrayy/ai-python-service-lab</a></div>
+				<div><h2>技术栈</h2><div class="aside-tags"><span>Python</span><span>FastAPI</span><span>asyncio</span><span>Tool Runtime</span><span>SSE</span></div></div>
+				<div><h2>状态</h2><p>61 项测试通过（pytest + httpx MockTransport）</p></div>
 			</aside>
 		</div>
 	</main>
