@@ -2046,6 +2046,56 @@ a.tag:hover {
 	color: var(--accent);
 }
 
+.mermaid-figure {
+	margin: 1.7em 0;
+	padding: 16px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: var(--surface);
+}
+
+.mermaid-figure.is-loading {
+	min-height: 140px;
+}
+
+.mermaid-figure.is-loading pre {
+	height: 0;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.mermaid-figure[data-failed="true"] {
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+
+.mermaid-figure[data-failed="true"] .mermaid-canvas {
+	display: none;
+}
+
+.mermaid-canvas {
+	overflow-x: auto;
+}
+
+.mermaid-canvas svg {
+	display: block;
+	max-width: none;
+	height: auto;
+	margin: 0 auto;
+}
+
+/* 渲染期间关闭站点动效，避免第三方（Mermaid）尺寸测量失真 */
+.mermaid-rendering *,
+.mermaid-rendering *::before,
+.mermaid-rendering *::after {
+	animation: none !important;
+	transition: none !important;
+}
+
 .copy-btn {
 	position: absolute;
 	top: 8px;
@@ -2623,9 +2673,19 @@ html.js .reveal.is-in {
 		scroll-behavior: auto;
 	}
 
-	*,
-	*::before,
-	*::after {
+	/* 只关闭站点自己的动效，避免影响第三方（如 Mermaid）的内部测量 */
+	.reveal,
+	.reveal *,
+	.btn,
+	.icon-btn,
+	.nav-link,
+	.work-item,
+	.work-item *,
+	.demo *,
+	.search *,
+	.tag,
+	.copy-btn,
+	.article-toc__link {
 		animation-duration: 0.01ms !important;
 		transition-duration: 0.01ms !important;
 	}

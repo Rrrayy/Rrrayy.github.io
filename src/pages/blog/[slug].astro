@@ -118,8 +118,9 @@ const newerArticle = sortedArticles[currentIndex - 1];
 				window.removeEventListener("resize", onScroll);
 			};
 
-			// 代码块复制
+			// 代码块复制（Mermaid 代码块会被替换成图，不需要复制源码按钮）
 			body.querySelectorAll<HTMLPreElement>("pre").forEach((pre) => {
+				if (pre.dataset.language === "mermaid") return;
 				const code = pre.querySelector("code");
 				if (!code || pre.querySelector(".copy-btn")) return;
 				const button = document.createElement("button");
@@ -145,7 +146,144 @@ const newerArticle = sortedArticles[currentIndex - 1];
 			});
 		}
 
+		type MermaidApi = {
+			initialize: (config: Record<string, unknown>) => void;
+			render: (id: string, source: string) => Promise<{ svg: string }>;
+		};
+
+		let mermaidApi: MermaidApi | null = null;
+		let mermaidLoading: Promise<MermaidApi | null> | null = null;
+		let mermaidObserver: IntersectionObserver | undefined;
+		let themeWatcher: MutationObserver | undefined;
+
+		const cssValue = (name: string) =>
+			getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+		function mermaidConfig(): Record<string, unknown> {
+			const dark = document.documentElement.dataset.theme !== "light";
+			const border = dark ? "#39404a" : "#d8d5cd";
+			return {
+				startOnLoad: false,
+				theme: "base",
+				flowchart: { curve: "basis", padding: 16, htmlLabels: false, useMaxWidth: false },
+				themeVariables: {
+					background: cssValue("--surface"),
+					primaryColor: cssValue("--surface-2"),
+					primaryTextColor: cssValue("--ink"),
+					primaryBorderColor: border,
+					nodeBorder: border,
+					lineColor: cssValue("--faint"),
+					edgeLabelBackground: cssValue("--surface"),
+					secondaryColor: cssValue("--accent-quiet"),
+					tertiaryColor: cssValue("--surface"),
+					textColor: cssValue("--ink"),
+					mainBkg: cssValue("--surface-2"),
+					clusterBkg: "transparent",
+					clusterBorder: cssValue("--line")
+				}
+			};
+		}
+
+		async function loadMermaid(): Promise<MermaidApi | null> {
+			if (mermaidApi) return mermaidApi;
+			if (!mermaidLoading) {
+				mermaidLoading = import("mermaid")
+					.then((mod) => {
+						mermaidApi = (mod.default ?? mod) as MermaidApi;
+						return mermaidApi;
+					})
+					.catch(() => null);
+			}
+			return mermaidLoading;
+		}
+
+		async function renderDiagram(figure: HTMLElement) {
+			const source = figure.dataset.source ?? "";
+			const canvas = figure.querySelector<HTMLElement>(".mermaid-canvas");
+			if (!source || !canvas) return;
+
+			const api = await loadMermaid();
+			if (!api) {
+				figure.classList.remove("is-loading");
+				return;
+			}
+
+		api.initialize(mermaidConfig());
+		// 渲染期间关闭站点动效，避免 Mermaid 尺寸测量失真
+		document.documentElement.classList.add("mermaid-rendering");
+		try {
+				// 字体未就绪时测量会失准，导致节点塌缩、viewBox 异常
+				await document.fonts?.ready;
+				const id = `mermaid-${Math.random().toString(36).slice(2, 9)}`;
+				const { svg } = await api.render(id, source);
+				canvas.innerHTML = svg;
+				figure.dataset.rendered = "true";
+				figure.classList.remove("is-loading");
+				figure.querySelector("pre")?.remove();
+			} catch {
+				figure.dataset.failed = "true";
+				figure.classList.remove("is-loading");
+			} finally {
+				document.documentElement.classList.remove("mermaid-rendering");
+			}
+		}
+
+		function setupMermaid() {
+			mermaidObserver?.disconnect();
+			const blocks = [
+				...document.querySelectorAll<HTMLElement>('.article-body pre[data-language="mermaid"]')
+			];
+			if (!blocks.length) return;
+
+			blocks.forEach((pre) => {
+				if (pre.closest(".mermaid-figure")) return;
+				// 只取 <code> 的文本：pre 里可能挂着复制按钮等装饰节点，会污染图源码
+				pre.querySelector(".copy-btn")?.remove();
+				const source = (pre.querySelector("code") ?? pre).textContent ?? "";
+				const figure = document.createElement("figure");
+				figure.className = "mermaid-figure is-loading";
+				figure.dataset.source = source;
+				const canvas = document.createElement("div");
+				canvas.className = "mermaid-canvas";
+				pre.replaceWith(figure);
+				figure.append(pre, canvas);
+			});
+
+			mermaidObserver = new IntersectionObserver(
+				(entries) => {
+					for (const entry of entries) {
+						if (!entry.isIntersecting) continue;
+						mermaidObserver?.unobserve(entry.target);
+						void renderDiagram(entry.target as HTMLElement);
+					}
+				},
+				{ rootMargin: "400px 0px" }
+			);
+
+			document.querySelectorAll<HTMLElement>(".mermaid-figure").forEach((figure) => {
+				if (figure.dataset.rendered === "true") return;
+				mermaidObserver?.observe(figure);
+			});
+
+			if (!themeWatcher) {
+				themeWatcher = new MutationObserver(() => {
+					document
+						.querySelectorAll<HTMLElement>('.mermaid-figure[data-rendered="true"]')
+						.forEach((figure) => {
+							figure.dataset.rendered = "false";
+							void renderDiagram(figure);
+						});
+				});
+				themeWatcher.observe(document.documentElement, {
+					attributes: true,
+					attributeFilter: ["data-theme"]
+				});
+			}
+		}
+
 		setupReading();
 		document.addEventListener("astro:page-load", setupReading);
+		setupMermaid();
+		document.addEventListener("astro:page-load", setupMermaid);
 	</script>
 </BaseLayout>
