@@ -225,6 +225,19 @@ const year = new Date().getFullYear();
 				navApi?.addEventListener("currententrychange", syncHistory);
 				syncHistory();
 
+				// 空闲时预热搜索索引，避免第一次 ⌘K 等上几秒
+				const connection = (navigator as unknown as { connection?: { saveData?: boolean; effectiveType?: string } })
+					.connection;
+				const lightEnough =
+					!connection?.saveData && !["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "");
+				if (lightEnough) {
+					const warm = () => void loadPagefind();
+					const idle = (window as unknown as { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => void })
+						.requestIdleCallback;
+					if (idle) idle(warm, { timeout: 4000 });
+					else window.setTimeout(warm, 3000);
+				}
+
 				// 站内搜索：Pagefind 运行时索引
 				type PagefindResult = { url: string; excerpt: string; meta: { title?: string } };
 				type PagefindModule = {
