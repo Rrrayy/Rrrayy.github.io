@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectMetrics from "../../components/ProjectMetrics.astro";
+import RelatedArticles from "../../components/RelatedArticles.astro";
 import { cacheProject } from "../../data/site";
 ---
 
@@ -47,6 +48,7 @@ import { cacheProject } from "../../data/site";
 				<p>缓存命中率依赖访问分布。README 也指出当前测试未观察到 Aging 在所测场景中的命中率变化，需要专门构造热点迁移负载继续验证。</p>
 			</aside>
 		</div>
+		<RelatedArticles path="/projects/cache-system/" />
 		</article>
 	<aside class="detail-aside" aria-label="项目信息">
 				<div><h2>仓库</h2><a href="https://github.com/Rrrayy/Cache-System" target="_blank" rel="noreferrer">github.com/Rrrayy/Cache-System</a></div>

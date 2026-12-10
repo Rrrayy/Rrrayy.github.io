@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectMetrics from "../../components/ProjectMetrics.astro";
+import RelatedArticles from "../../components/RelatedArticles.astro";
 import { rpcProject } from "../../data/site";
 ---
 
@@ -35,6 +36,7 @@ import { rpcProject } from "../../data/site";
 			<p>仓库 README 中记录的压测数据绑定于具体机器、构建参数、并发模型与测试版本。本站不把单次压测数字作为通用性能结论；完整环境、结果和限制以仓库当前 README 为准。</p>
 			<div class="project-links"><a href="https://github.com/Rrrayy/RPC/blob/main/README.md" target="_blank" rel="noreferrer">阅读最新 README 与测试记录</a></div>
 		</div>
+		<RelatedArticles path="/projects/rpc/" />
 		</article>
 	<aside class="detail-aside" aria-label="项目信息">
 				<div><h2>仓库</h2><a href="https://github.com/Rrrayy/RPC" target="_blank" rel="noreferrer">github.com/Rrrayy/RPC</a></div>

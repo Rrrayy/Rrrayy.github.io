@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectMetrics from "../../components/ProjectMetrics.astro";
+import RelatedArticles from "../../components/RelatedArticles.astro";
 import { jobDesk } from "../../data/site";
 ---
 
@@ -50,6 +51,7 @@ import { jobDesk } from "../../data/site";
 				<a href="https://github.com/Rrrayy/job-desk/blob/main/README.md" target="_blank" rel="noreferrer">阅读仓库 README</a>
 			</div>
 		</div>
+		<RelatedArticles path="/applications/job-desk/" />
 		</article>
 	<aside class="detail-aside" aria-label="项目信息">
 				<div><h2>下载</h2><a href="https://github.com/Rrrayy/job-desk/releases/latest" target="_blank" rel="noreferrer">最新 Release · v3.4.2</a></div>

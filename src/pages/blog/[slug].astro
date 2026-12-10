@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { articles, articleDate, articleSourceId, sortedArticles, categorySlug, tagSlug } from "../../lib/articles";
+import RelatedProjects from "../../components/RelatedProjects.astro";
 
 export async function getStaticPaths() {
 	const entries = await getCollection("articles");
@@ -45,6 +46,7 @@ const newerArticle = sortedArticles[currentIndex - 1];
 					{article.tags.map((tag) => <a href={`/blog/tag/${tagSlug(tag)}/`}>{tag}</a>)}
 					<a href={article.csdn_url} target="_blank" rel="noreferrer">CSDN 原文</a>
 				</div>
+				<RelatedProjects slug={article.slug} />
 				<nav class="article-pagination" aria-label="切换文章">
 					{olderArticle ? <a href={`/blog/${olderArticle.slug}/`}><small>上一篇</small><strong>{olderArticle.title}</strong></a> : <span></span>}
 					{newerArticle ? <a href={`/blog/${newerArticle.slug}/`}><small>下一篇</small><strong>{newerArticle.title}</strong></a> : <span></span>}

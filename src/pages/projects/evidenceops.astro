@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectMetrics from "../../components/ProjectMetrics.astro";
+import RelatedArticles from "../../components/RelatedArticles.astro";
 import { evidenceOps } from "../../data/site";
 import EvidenceFlow from "../../components/EvidenceFlow.astro";
 ---
@@ -51,6 +52,7 @@ import EvidenceFlow from "../../components/EvidenceFlow.astro";
 				<p>项目仍在开发中，目前定位于本机、单租户和单 API worker。远程身份认证、多用户授权、分布式协调、通用客户数据源管理尚未实现；Inno Setup 配置也尚未验收为可发布安装包。LangGraph 与 LangSmith 集成仍处于学习和验证阶段。</p>
 			</aside>
 		</div>
+		<RelatedArticles path="/projects/evidenceops/" />
 		</article>
 	<aside class="detail-aside" aria-label="项目信息">
 				<div><h2>仓库</h2><a href="https://github.com/Rrrayy/EvidenceOps" target="_blank" rel="noreferrer">github.com/Rrrayy/EvidenceOps</a></div>

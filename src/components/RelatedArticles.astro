@@ -1,0 +1,22 @@
+---
+import { articlesForProject } from "../data/relations";
+import { articleDate } from "../lib/articles";
+
+const { path } = Astro.props;
+const related = articlesForProject(path);
+---
+
+{related.length > 0 && (
+	<section class="relation-block" aria-label="相关笔记" data-pagefind-ignore>
+		<p class="relation-block__title">相关笔记</p>
+		<div class="relation-block__list">
+			{related.map((article) => (
+				<a class="relation-row" href={`/blog/${article.slug}/`}>
+					<time datetime={article.date.slice(0, 10)}>{articleDate(article.date)}</time>
+					<strong>{article.title}</strong>
+					<span class="relation-row__cat">{article.category}</span>
+				</a>
+			))}
+		</div>
+	</section>
+)}

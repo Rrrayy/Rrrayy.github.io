@@ -1,0 +1,575 @@
+{
+	"fetchedAt": "2026-12-10T08:39:22.438Z",
+	"source": "https://api.github.com/users/Rrrayy",
+	"user": "Rrrayy",
+	"items": [
+		{
+			"date": "2026-12-10",
+			"kind": "commit",
+			"title": "站点：perf: warm the search index while the page is idle",
+			"detail": "个人网站 github.io 仓库提交",
+			"url": "https://github.com/Rrrayy/Rrrayy.github.io/commit/79ba922a0af665502a017bd730b1d37fac766e4d",
+			"repo": "Rrrayy.github.io"
+		},
+		{
+			"date": "2026-12-10",
+			"kind": "commit",
+			"title": "站点：feat: reading aids, project metrics, run diagram and site search",
+			"detail": "个人网站 github.io 仓库提交",
+			"url": "https://github.com/Rrrayy/Rrrayy.github.io/commit/2d965e8b39ce8253467458430ee66ea8d1444cc6",
+			"repo": "Rrrayy.github.io"
+		},
+		{
+			"date": "2026-12-09",
+			"kind": "release",
+			"title": "v3.4.2 发布",
+			"detail": "Job Desk v3.4.2 改进 在投递详情中安排或更新面试、笔试截止日期，保存后同步到日历和今天页。 日历待办可以关联投递；从日历或今天页可以直接打开对应投递。 拒绝无效日历日期和悬空投递引用，避免提醒与岗位记录分离。 保留旧版带时间后缀的日程记录读取兼容。 为岗位池各页…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v3.4.2",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-12-09",
+			"kind": "commit",
+			"title": "站点：fix: keep theme consistent across client-side navigation",
+			"detail": "个人网站 github.io 仓库提交",
+			"url": "https://github.com/Rrrayy/Rrrayy.github.io/commit/2e20f8b916e1db149ce4315a9ebbb84c899dedba",
+			"repo": "Rrrayy.github.io"
+		},
+		{
+			"date": "2026-12-08",
+			"kind": "release",
+			"title": "v3.4.1 发布",
+			"detail": "修复长简历在导入核对后无法保存、较大岗位截图无法识别的问题。 修复网页导出的大数据包无法导回的问题。恢复前验证 ZIP 完整性与文件路径，在暂存目录完成写入后再替换。 网页和命令行先后记录同一岗位时，沿用已有投递和首次投递日期。 修复 Windows 便携版更新时因旧文件被占用…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v3.4.1",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-12-07",
+			"kind": "repo",
+			"title": "创建仓库 2048",
+			"detail": "公开仓库",
+			"url": "https://github.com/Rrrayy/2048",
+			"repo": "2048"
+		},
+		{
+			"date": "2026-12-07",
+			"kind": "release",
+			"title": "v3.4.0 发布",
+			"detail": "岗位详情可找回定向简历、导出 PDF，并查看实际投递快照。 首页可直接导入简历或选模板，常用求职资料支持网页填写和按项复用。 岗位池展示各招聘源最近一轮结果，缺失的职位描述可手工补充。 我的简历支持搜索、归档、撤销删除和回收站。示例稿确认转为正式稿后可下载或绑定投递。 修复旧收…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v3.4.0",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-12-07",
+			"kind": "release",
+			"title": "v3.3.1 发布",
+			"detail": "12 个岗位模板可用虚构示例创建可编辑草稿，也可从空白岗位栏目开始。 「我的简历」卡片与编辑器顶部均可删除草稿，已保存的投递快照仍可查看。 Windows 用户下载 ZIP 并解压，双击「求职工作台.cmd」。升级已有便携版前，请退出旧版本并备份数据。",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v3.3.1",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-12-07",
+			"kind": "release",
+			"title": "v3.3.0 发布",
+			"detail": "岗位模板库 新增 12 个技术岗位模板，支持分类、别名搜索和完整 A4 范例。 套用后从岗位专属的空白栏目开始，填写提示只显示在编辑器里。 岗位匹配可推荐模板，求职档案可按相关性排序后逐项填入。 Windows 用户下载便携 ZIP，解压后双击「求职工作台.cmd」。",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v3.3.0",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-12-05",
+			"kind": "release",
+			"title": "v3.1.0 · 简历版式重做（四套）+ 修掉 PDF 读不出文字 发布",
+			"detail": "3.1.0 · 简历版式重做 上一版的五套版式是自己拍的，排版细节全靠估。这一版按真实简历产品的模板结构重写。 四套版式 版式 长相 ATS 简洁单栏 分区标题左侧一道 3px 竖条、时间靠右、条目间虚线、技能成标签 友好 居中抬头 姓名居中、分区标题下一条主题色细线 友好 深…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v3.1.0",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-12-04",
+			"kind": "repo",
+			"title": "创建仓库 pydantic-ai",
+			"detail": "How Python does AI. Agents, realtime voice, image generation, embeddings. Every model, every interface, typed end to end.",
+			"url": "https://github.com/Rrrayy/pydantic-ai",
+			"repo": "pydantic-ai"
+		},
+		{
+			"date": "2026-12-04",
+			"kind": "release",
+			"title": "v3.0.2 · 看板改成横向一排，修复列被挤到第二行 发布",
+			"detail": "3.0.2 · 看板不再「比例不对」 问题 看板原来是 grid + auto-fit minmax(228px, 1fr) —— 列宽跟着窗口伸缩。 实测 700px 宽时，第三列直接掉到第二行，看板高度从 539 变成 701。 七个状态都有内容时更明显：7 列被折成两行，…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v3.0.2",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-12-04",
+			"kind": "release",
+			"title": "v3.0.1 · 首次引导 + 数据包 + 截图 发布",
+			"detail": "3.0.1 · 面向公开使用补齐 上一版（3.0.0）功能是齐的，但按「陌生人解压后第一次打开」的方式走一遍，会发现卡点。 这一版补的都是那些地方。 新增：首次使用引导 空数据时首页出现三步： 1. 抓一批岗位 —— 点一下就抓（11 个源，含央国企） 2. 填一份画像 —— …",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v3.0.1",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-12-04",
+			"kind": "release",
+			"title": "v3.0.0 · 岗位池 + 投递台账 + 简历档案 发布",
+			"detail": "3.0.0 · 三件事连成一条链 岗位池 → 投递台账 → 简历档案。 2.x 解决的是「岗位在哪、投过哪家」；3.0 补上后半段： 简历怎么改、这岗值不值得投、AI 说的话有没有依据。 这版新增 我的简历（最多 5 份） 导入 md / html / docx / pdf，在…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v3.0.0",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-12-04",
+			"kind": "release",
+			"title": "v2.2.0 · 十个源 · 源 ROI · 岗位生命周期 · 简历 ATS 检查 发布",
+			"detail": "v2.2.0 · 十个源 · 源 ROI · 岗位生命周期 · 简历 ATS 检查 源从 8 个到 10 个 新增 覆盖 Greenhouse 20 家海外公司（Stripe 761、Databricks 856、Cloudflare 538…） Ashby 8 家（OpenA…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v2.2.0",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-12-04",
+			"kind": "release",
+			"title": "v2.1.1 · 全面测试后修掉 10 个缺陷（3 个高危） 发布",
+			"detail": "v2.1.1 · 全面测试后的一轮修复 对 v2.1.0 做了一次完整的测试（173 条自动化 + 端到端 + 真实数据体检），修了 10 个缺陷，其中 3 个高危。 完整测试报告：docs/TEST-REPORT.md 高危 1. scan --only 会抹掉没扫的源的岗位…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v2.1.1",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-12-03",
+			"kind": "repo",
+			"title": "创建仓库 trafficserver",
+			"detail": "Apache Traffic Server™ is a fast, scalable and extensible HTTP/1.1 and HTTP/2 compliant caching proxy server.",
+			"url": "https://github.com/Rrrayy/trafficserver",
+			"repo": "trafficserver"
+		},
+		{
+			"date": "2026-12-03",
+			"kind": "release",
+			"title": "v2.1.0 · 智联招聘源 + 手动导入通道 发布",
+			"detail": "v2.1.0 · 加了第一个平台级招聘源（智联），以及一个手动导入通道 新增：智联招聘 八个源里第一个平台级、且不用登录就能抓的。 方式：它的搜索页把 __INITIAL_STATE__ 直接内嵌在 HTML 里（裸赋值，没有 window. 前缀），职位数组在 positio…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v2.1.0",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-12-03",
+			"kind": "release",
+			"title": "v2.0.0 · 事件溯源重写：七个招聘源 + 本地匹配 + MCP 发布",
+			"detail": "v2.0.0 · 一次骨架级重写 没有 npm install，没有构建步骤，运行时依赖 0。Node 22+。 为什么推倒重来 v1 的问题不是功能不够，是模型错了：status 存成可覆盖的字段，于是「投递日期」脱离状态独立存在、「沉默天数」要单独维护、「漏斗」丢掉被覆盖的…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v2.0.0",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-12-03",
+			"kind": "pr",
+			"title": "apache/trafficserver PR #14230 合入",
+			"detail": "Clear globally_allocated on the Event returned by schedule_spawn",
+			"url": "https://github.com/apache/trafficserver/pull/14230",
+			"repo": "apache/trafficserver"
+		},
+		{
+			"date": "2026-12-03",
+			"kind": "pr",
+			"title": "apache/trafficserver PR #14232 合入",
+			"detail": "Fix TSHttpSsnReenable passing an event type as the callback event code",
+			"url": "https://github.com/apache/trafficserver/pull/14232",
+			"repo": "apache/trafficserver"
+		},
+		{
+			"date": "2026-11-20",
+			"kind": "commit",
+			"title": "站点：feat: update portfolio for agent harness focus",
+			"detail": "个人网站 github.io 仓库提交",
+			"url": "https://github.com/Rrrayy/Rrrayy.github.io/commit/d7440b80f3c46bdabc4138c073b956212509cd63",
+			"repo": "Rrrayy.github.io"
+		},
+		{
+			"date": "2026-11-14",
+			"kind": "release",
+			"title": "v1.0.0 · 求职流程闭环（已归档） 发布",
+			"detail": "[!WARNING] 这是 v1（浏览器单文件版），已停止维护。 新版本在 v2.0.0：命令行、事件溯源、七个招聘源、零依赖。 本页的下载产物不会再修任何 bug，建议只当历史记录看。 v1.0.0 · 投递之后 发布日期：2026-11-10 ｜ 数据格式：schemaVe…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v1.0.0",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-11-09",
+			"kind": "release",
+			"title": "v0.10.0 · 模型层全面升级 发布",
+			"detail": "[!WARNING] 这是 v1（浏览器单文件版），已停止维护。 新版本在 v2.0.0：命令行、事件溯源、七个招聘源、零依赖。 本页的下载产物不会再修任何 bug，建议只当历史记录看。 v0.10.0 · 模型层全面升级 发布日期：2026-11-09 ｜ 数据格式：sche…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v0.10.0",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-11-09",
+			"kind": "release",
+			"title": "v0.9.2 · 体验打磨 + 测试还债 发布",
+			"detail": "[!WARNING] 这是 v1（浏览器单文件版），已停止维护。 新版本在 v2.0.0：命令行、事件溯源、七个招聘源、零依赖。 本页的下载产物不会再修任何 bug，建议只当历史记录看。 没有新功能，数据格式零变化（schemaVersion 5），老数据直接打开，可回滚 v0…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v0.9.2",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-10-28",
+			"kind": "repo",
+			"title": "创建仓库 Study-Lang-family",
+			"detail": "公开仓库",
+			"url": "https://github.com/Rrrayy/Study-Lang-family",
+			"repo": "Study-Lang-family"
+		},
+		{
+			"date": "2026-10-27",
+			"kind": "release",
+			"title": "v0.9.1 发布",
+			"detail": "[!WARNING] 这是 v1（浏览器单文件版），已停止维护。 新版本在 v2.0.0：命令行、事件溯源、七个招聘源、零依赖。 本页的下载产物不会再修任何 bug，建议只当历史记录看。 RELEASE NOTES v0.9.1「遗留问题清理版」 这一版没有新功能。它只做一件事…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v0.9.1",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-10-22",
+			"kind": "release",
+			"title": "v0.9.0 简历模块 发布",
+			"detail": "[!WARNING] 这是 v1（浏览器单文件版），已停止维护。 新版本在 v2.0.0：命令行、事件溯源、七个招聘源、零依赖。 本页的下载产物不会再修任何 bug，建议只当历史记录看。 RELEASE NOTES v0.9.0 主题：简历模块。投递台账之外，这个工具第一次有了…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v0.9.0",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-10-22",
+			"kind": "release",
+			"title": "v0.8.0 — 插件框架 + AI 基础版 + 求职管线扩展 发布",
+			"detail": "[!WARNING] 这是 v1（浏览器单文件版），已停止维护。 新版本在 v2.0.0：命令行、事件溯源、七个招聘源、零依赖。 本页的下载产物不会再修任何 bug，建议只当历史记录看。 v0.8.0 — AI 帮忙，但你说了算 + 求职管线扩到「已笔试」 发布日期：2026-…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v0.8.0",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-10-21",
+			"kind": "release",
+			"title": "v0.7.3 — 隐私热修 + favicon 发布",
+			"detail": "[!WARNING] 这是 v1（浏览器单文件版），已停止维护。 新版本在 v2.0.0：命令行、事件溯源、七个招聘源、零依赖。 本页的下载产物不会再修任何 bug，建议只当历史记录看。 v0.7.3 — 隐私热修 + favicon 发布日期：2026-10-21 · tag…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v0.7.3",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-10-21",
+			"kind": "release",
+			"title": "v0.7.2 — 解析模板 + 人工指定状态 发布",
+			"detail": "[!WARNING] 这是 v1（浏览器单文件版），已停止维护。 新版本在 v2.0.0：命令行、事件溯源、七个招聘源、零依赖。 本页的下载产物不会再修任何 bug，建议只当历史记录看。 v0.7.2 — 同步确认面板：解析模板 + 人工指定状态 发布日期：2026-10-21…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v0.7.2",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-10-21",
+			"kind": "release",
+			"title": "v0.7.1 · 卡片解析第二例真机修复 发布",
+			"detail": "[!WARNING] 这是 v1（浏览器单文件版），已停止维护。 新版本在 v2.0.0：命令行、事件溯源、七个招聘源、零依赖。 本页的下载产物不会再修任何 bug，建议只当历史记录看。 v0.7.1 · 卡片解析第二例真机修复 ## 发生了什么 v0.7.0 发布后用户立即用…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v0.7.1",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-10-21",
+			"kind": "release",
+			"title": "v0.7.0 · JD 链接延伸 + BOSS 卡片解析 发布",
+			"detail": "[!WARNING] 这是 v1（浏览器单文件版），已停止维护。 新版本在 v2.0.0：命令行、事件溯源、七个招聘源、零依赖。 本页的下载产物不会再修任何 bug，建议只当历史记录看。 v0.7.0 · JD 链接延伸 + BOSS 卡片解析 主题：链接存进来，就该能用。 #…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v0.7.0",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-10-21",
+			"kind": "release",
+			"title": "v0.6.0 · 把手里的数据交给一个文件 发布",
+			"detail": "[!WARNING] 这是 v1（浏览器单文件版），已停止维护。 新版本在 v2.0.0：命令行、事件溯源、七个招聘源、零依赖。 本页的下载产物不会再修任何 bug，建议只当历史记录看。 主题：把手里的数据交给一个文件。数据模型升到 v3，工作台可以绑定你自己选的文件自动写盘，…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v0.6.0",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-10-21",
+			"kind": "release",
+			"title": "v0.5.1 · 校准与收口 发布",
+			"detail": "[!WARNING] 这是 v1（浏览器单文件版），已停止维护。 新版本在 v2.0.0：命令行、事件溯源、七个招聘源、零依赖。 本页的下载产物不会再修任何 bug，建议只当历史记录看。 主题：校准与收口。用真实页面文本校准 BOSS 适配器，补上四个数据安全的小洞。 ### …",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v0.5.1",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-10-21",
+			"kind": "release",
+			"title": "v0.5.0 · 可靠地基 发布",
+			"detail": "[!WARNING] 这是 v1（浏览器单文件版），已停止维护。 新版本在 v2.0.0：命令行、事件溯源、七个招聘源、零依赖。 本页的下载产物不会再修任何 bug，建议只当历史记录看。 v0.5.0 · 可靠地基 发布日期：2026-10-21 ｜ 上一个版本：v0.4.1 …",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v0.5.0",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-10-21",
+			"kind": "release",
+			"title": "v0.4.1 · 把「出事的时候」也做完 发布",
+			"detail": "[!WARNING] 这是 v1（浏览器单文件版），已停止维护。 新版本在 v2.0.0：命令行、事件溯源、七个招聘源、零依赖。 本页的下载产物不会再修任何 bug，建议只当历史记录看。 v0.4.1 · 把「出事的时候」也做完 发布日期：2026-10-21 ｜ 上一个版本：…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v0.4.1",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-10-21",
+			"kind": "commit",
+			"title": "站点：feat: expand featured project showcase",
+			"detail": "个人网站 github.io 仓库提交",
+			"url": "https://github.com/Rrrayy/Rrrayy.github.io/commit/6a99c815d1d2e0e9720312767261b6a71b6a5350",
+			"repo": "Rrrayy.github.io"
+		},
+		{
+			"date": "2026-10-21",
+			"kind": "commit",
+			"title": "站点：feat: rebuild portfolio with Astro",
+			"detail": "个人网站 github.io 仓库提交",
+			"url": "https://github.com/Rrrayy/Rrrayy.github.io/commit/9f162f4c48c6566495f157e82eaa281c39b2963f",
+			"repo": "Rrrayy.github.io"
+		},
+		{
+			"date": "2026-10-20",
+			"kind": "repo",
+			"title": "创建仓库 job-desk",
+			"detail": "把求职当事件流管的本地台账：11 个招聘源（含央国企）自动汇总岗位池，投递看板 / 日历 / 日报，AI 打分与 JD 匹配。零运行时依赖、零账号，数据只在本机，可打成便携版双击即用。实习 / 秋招 / 春招通用。",
+			"url": "https://github.com/Rrrayy/job-desk",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-10-20",
+			"kind": "release",
+			"title": "v0.4.0 · 日历是一张通用日程表 发布",
+			"detail": "[!WARNING] 这是 v1（浏览器单文件版），已停止维护。 新版本在 v2.0.0：命令行、事件溯源、七个招聘源、零依赖。 本页的下载产物不会再修任何 bug，建议只当历史记录看。 v0.4.0 · 日历是一张通用日程表 发布日期：2026-10-21 ｜ 上一个版本：v…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v0.4.0",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-10-20",
+			"kind": "release",
+			"title": "v0.3.0 · 首个公开版本 发布",
+			"detail": "[!WARNING] 这是 v1（浏览器单文件版），已停止维护。 新版本在 v2.0.0：命令行、事件溯源、七个招聘源、零依赖。 本页的下载产物不会再修任何 bug，建议只当历史记录看。 Job Desk v0.3.0 · 首个公开版本 一个把求职当管线管的本地工作台。单个 H…",
+			"url": "https://github.com/Rrrayy/job-desk/releases/tag/v0.3.0",
+			"repo": "job-desk"
+		},
+		{
+			"date": "2026-09-29",
+			"kind": "repo",
+			"title": "创建仓库 EvidenceOps",
+			"detail": "面向软件故障诊断的证据化工作台：Agent 通过受限只读工具查询日志、指标与配置，每条结论都绑定同一次运行内采集的证据（来源、时间、哈希、归档快照），支持事后复核。Python/FastAPI + C++20 日志解析 + Next.js 控制台，内置 20 案例离线评测与检索…",
+			"url": "https://github.com/Rrrayy/EvidenceOps",
+			"repo": "EvidenceOps"
+		},
+		{
+			"date": "2026-09-19",
+			"kind": "commit",
+			"title": "站点：fix: 修复首页移动端项目卡片布局",
+			"detail": "个人网站 github.io 仓库提交",
+			"url": "https://github.com/Rrrayy/Rrrayy.github.io/commit/98bc352aa67df6ef166cc3dd3e877d790ef51c00",
+			"repo": "Rrrayy.github.io"
+		},
+		{
+			"date": "2026-09-19",
+			"kind": "commit",
+			"title": "站点：fix: 修复移动端项目布局与RSS入口",
+			"detail": "个人网站 github.io 仓库提交",
+			"url": "https://github.com/Rrrayy/Rrrayy.github.io/commit/f7f42c1cdbbe5856c2cb6455e6fad801e20db393",
+			"repo": "Rrrayy.github.io"
+		},
+		{
+			"date": "2026-09-19",
+			"kind": "commit",
+			"title": "站点：feat: add Pydantic agent engineering article",
+			"detail": "个人网站 github.io 仓库提交",
+			"url": "https://github.com/Rrrayy/Rrrayy.github.io/commit/fecf56d32775c525968b85723575d98c6040db07",
+			"repo": "Rrrayy.github.io"
+		},
+		{
+			"date": "2026-09-09",
+			"kind": "repo",
+			"title": "创建仓库 ai-python-service-lab",
+			"detail": "基于 Python、FastAPI 与 OpenAI-compatible API 构建的可测试 Agent 后端实验项目，涵盖 Provider、Tool Runtime、Agent Loop、Structured Output、Diagnose 与 SSE 流式响应。",
+			"url": "https://github.com/Rrrayy/ai-python-service-lab",
+			"repo": "ai-python-service-lab"
+		},
+		{
+			"date": "2026-09-03",
+			"kind": "repo",
+			"title": "创建仓库 linux2026",
+			"detail": "公开仓库",
+			"url": "https://github.com/Rrrayy/linux2026",
+			"repo": "linux2026"
+		},
+		{
+			"date": "2026-08-22",
+			"kind": "repo",
+			"title": "创建仓库 MYSQL_Lab",
+			"detail": "公开仓库",
+			"url": "https://github.com/Rrrayy/MYSQL_Lab",
+			"repo": "MYSQL_Lab"
+		},
+		{
+			"date": "2026-08-21",
+			"kind": "commit",
+			"title": "站点：feat: 作品集新增 RPC 项目 + 分组（核心/更多）+ 学习路线更新",
+			"detail": "个人网站 github.io 仓库提交",
+			"url": "https://github.com/Rrrayy/Rrrayy.github.io/commit/f6432d037c37f6a6b058a3485b461e156fd64bcf",
+			"repo": "Rrrayy.github.io"
+		},
+		{
+			"date": "2026-08-17",
+			"kind": "repo",
+			"title": "创建仓库 RPC",
+			"detail": "C++17 RPC framework with Protobuf, muduo, ZooKeeper discovery, consistent hashing, pooled TCP connections, and request-ID-based async callb…",
+			"url": "https://github.com/Rrrayy/RPC",
+			"repo": "RPC"
+		},
+		{
+			"date": "2026-08-16",
+			"kind": "commit",
+			"title": "站点：feat: 书架新增《现代C++教程》（欧长坤·在读）——C++11/14/17/20 新特性速通",
+			"detail": "个人网站 github.io 仓库提交",
+			"url": "https://github.com/Rrrayy/Rrrayy.github.io/commit/42c9d4f3f7777f3cbf95d71aba2080eccd9fdb89",
+			"repo": "Rrrayy.github.io"
+		},
+		{
+			"date": "2026-08-15",
+			"kind": "repo",
+			"title": "创建仓库 ThreadPool",
+			"detail": "A minimal C++17 thread pool with task queue, worker threads and graceful shutdown, built on variadic templates, perfect forwarding and pack…",
+			"url": "https://github.com/Rrrayy/ThreadPool",
+			"repo": "ThreadPool"
+		},
+		{
+			"date": "2026-08-15",
+			"kind": "commit",
+			"title": "站点：feat: 作品集新增 ThreadPool / memory-pool 仓库卡片及弹窗数据",
+			"detail": "个人网站 github.io 仓库提交",
+			"url": "https://github.com/Rrrayy/Rrrayy.github.io/commit/3af01c183f305bfe30fac87f7148eec79549ed7c",
+			"repo": "Rrrayy.github.io"
+		},
+		{
+			"date": "2026-08-08",
+			"kind": "repo",
+			"title": "创建仓库 memory-pool",
+			"detail": "From-scratch C++ memory pool: single-layer allocator with CAS lock-free free list and 64 size-class buckets. Evolving toward a tcmalloc-sty…",
+			"url": "https://github.com/Rrrayy/memory-pool",
+			"repo": "memory-pool"
+		},
+		{
+			"date": "2026-08-05",
+			"kind": "repo",
+			"title": "创建仓库 STL-internals",
+			"detail": "A from-scratch C++17 STL subset: vector, unordered_map, sentinel-node list, SSO string, heap-based priority_queue, iterator design. Hand-bu…",
+			"url": "https://github.com/Rrrayy/STL-internals",
+			"repo": "STL-internals"
+		},
+		{
+			"date": "2026-08-05",
+			"kind": "repo",
+			"title": "创建仓库 cpp-internals",
+			"detail": "A progressive deep-dive into modern C++ features — from vtable & RAII to move semantics and C++17/20/23....",
+			"url": "https://github.com/Rrrayy/cpp-internals",
+			"repo": "cpp-internals"
+		},
+		{
+			"date": "2026-07-26",
+			"kind": "commit",
+			"title": "站点：feat: 新增Net_lab作品集+零拷贝博客+更新日志 07/27",
+			"detail": "个人网站 github.io 仓库提交",
+			"url": "https://github.com/Rrrayy/Rrrayy.github.io/commit/1fe3c1cab93394c29cc5a5267444a0682e256c80",
+			"repo": "Rrrayy.github.io"
+		},
+		{
+			"date": "2026-07-24",
+			"kind": "repo",
+			"title": "创建仓库 unix-internals",
+			"detail": "验证 Unix 系统编程核心机制：文件I/O、进程管理、IPC、线程同步、epoll 网络IO、内存管理。",
+			"url": "https://github.com/Rrrayy/unix-internals",
+			"repo": "unix-internals"
+		},
+		{
+			"date": "2026-07-23",
+			"kind": "commit",
+			"title": "站点：refactor: 留言板v2重构 - UI翻新+防刷限流+游标分页+安全加固",
+			"detail": "个人网站 github.io 仓库提交",
+			"url": "https://github.com/Rrrayy/Rrrayy.github.io/commit/4de9a74e7ce7f55dd02cf46b0dd04cf2fac481f6",
+			"repo": "Rrrayy.github.io"
+		},
+		{
+			"date": "2026-07-21",
+			"kind": "commit",
+			"title": "站点：fix: 修复项目弹窗+书架重构+加载动画+404页面+博客更新",
+			"detail": "个人网站 github.io 仓库提交",
+			"url": "https://github.com/Rrrayy/Rrrayy.github.io/commit/1f9da512b683a61f1590b25eee4f5e9156cfb51f",
+			"repo": "Rrrayy.github.io"
+		},
+		{
+			"date": "2026-07-20",
+			"kind": "repo",
+			"title": "创建仓库 Net_lab",
+			"detail": "Networking experiments: HTTP server, DNS resolver, TCP handshake (Wireshark + seq/ack), congestion control simulator, TIME_WAIT observation…",
+			"url": "https://github.com/Rrrayy/Net_lab",
+			"repo": "Net_lab"
+		},
+		{
+			"date": "2026-07-05",
+			"kind": "repo",
+			"title": "创建仓库 os_lab",
+			"detail": "Operating system experiments: syscalls, process scheduling, virtual memory, malloc, filesystem, multithreading, spinlock, deadlock, IO mode…",
+			"url": "https://github.com/Rrrayy/os_lab",
+			"repo": "os_lab"
+		},
+		{
+			"date": "2026-06-14",
+			"kind": "commit",
+			"title": "站点：feat:更新日志",
+			"detail": "个人网站 github.io 仓库提交",
+			"url": "https://github.com/Rrrayy/Rrrayy.github.io/commit/8de291d9b00f403339cf98174997ad2723ab211c",
+			"repo": "Rrrayy.github.io"
+		},
+		{
+			"date": "2026-06-12",
+			"kind": "repo",
+			"title": "创建仓库 Rrrayy.github.io",
+			"detail": "公开仓库",
+			"url": "https://github.com/Rrrayy/Rrrayy.github.io",
+			"repo": "Rrrayy.github.io"
+		},
+		{
+			"date": "2026-06-12",
+			"kind": "commit",
+			"title": "站点：feat: 新增学习路线模块,红色表示持续学习标志",
+			"detail": "个人网站 github.io 仓库提交",
+			"url": "https://github.com/Rrrayy/Rrrayy.github.io/commit/604eb7396595bad2c6157324366aeae0dd798f94",
+			"repo": "Rrrayy.github.io"
+		},
+		{
+			"date": "2026-06-12",
+			"kind": "commit",
+			"title": "站点：feat: 作品集添加算法解题仓库",
+			"detail": "个人网站 github.io 仓库提交",
+			"url": "https://github.com/Rrrayy/Rrrayy.github.io/commit/d3fd9ee3283b3e45d2772d48ec34b987cd3c1924",
+			"repo": "Rrrayy.github.io"
+		},
+		{
+			"date": "2026-06-11",
+			"kind": "repo",
+			"title": "创建仓库 Phone-Contacts",
+			"detail": "大一程序设计实验",
+			"url": "https://github.com/Rrrayy/Phone-Contacts",
+			"repo": "Phone-Contacts"
+		},
+		{
+			"date": "2026-05-25",
+			"kind": "repo",
+			"title": "创建仓库 algorithm-problems",
+			"detail": "个人算法解题仓库",
+			"url": "https://github.com/Rrrayy/algorithm-problems",
+			"repo": "algorithm-problems"
+		},
+		{
+			"date": "2026-05-22",
+			"kind": "repo",
+			"title": "创建仓库 Cache-System",
+			"detail": "A high-performance C++ cache system implementing multiple eviction policies: LRU, LRU-K, Sharded LRU, FIFO, and ARC. Designed for concurren…",
+			"url": "https://github.com/Rrrayy/Cache-System",
+			"repo": "Cache-System"
+		},
+		{
+			"date": "2026-05-21",
+			"kind": "repo",
+			"title": "创建仓库 Rrrayy",
+			"detail": "公开仓库",
+			"url": "https://github.com/Rrrayy/Rrrayy",
+			"repo": "Rrrayy"
+		}
+	]
+}

@@ -1,0 +1,21 @@
+---
+import { projectsForArticle } from "../data/relations";
+
+const { slug } = Astro.props;
+const projects = projectsForArticle(slug);
+---
+
+{projects.length > 0 && (
+	<section class="relation-block" aria-label="相关项目" data-pagefind-ignore>
+		<p class="relation-block__title">相关项目</p>
+		<div class="relation-block__grid">
+			{projects.map((project) => (
+				<a class="relation-card" href={project.path}>
+					<strong>{project.name}</strong>
+					<span>{project.note}</span>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" /></svg>
+				</a>
+			))}
+		</div>
+	</section>
+)}

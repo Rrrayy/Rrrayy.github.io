@@ -1,0 +1,142 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import githubTimeline from "../data/github-timeline.json";
+import { articles } from "../lib/articles";
+
+type TimelineItem = {
+	date: string;
+	kind: string;
+	title: string;
+	detail: string;
+	url: string;
+	repo?: string;
+};
+
+const kinds = [
+	{ key: "repo", label: "仓库" },
+	{ key: "release", label: "发布" },
+	{ key: "pr", label: "开源贡献" },
+	{ key: "article", label: "文章" },
+	{ key: "commit", label: "站点" }
+];
+
+const articleItems: TimelineItem[] = articles.map((article) => ({
+	date: article.date.slice(0, 10),
+	kind: "article",
+	title: article.title,
+	detail: `${article.category} · ${article.word_count.toLocaleString("zh-CN")} 字 · ${article.reading_time} 分钟`,
+	url: `/blog/${article.slug}/`
+}));
+
+const all: TimelineItem[] = [...(githubTimeline.items as TimelineItem[]), ...articleItems].sort((a, b) =>
+	a.date < b.date ? 1 : a.date > b.date ? -1 : 0
+);
+
+const groups: { month: string; items: TimelineItem[] }[] = [];
+for (const item of all) {
+	const month = item.date.slice(0, 7);
+	const last = groups.at(-1);
+	if (last?.month === month) last.items.push(item);
+	else groups.push({ month, items: [item] });
+}
+
+const monthLabel = (month: string) => `${month.slice(0, 4)} 年 ${Number(month.slice(5, 7))} 月`;
+const kindLabel = (kind: string) => kinds.find((item) => item.key === kind)?.label ?? kind;
+const fetched = githubTimeline.fetchedAt.slice(0, 10).replaceAll("-", ".");
+const span = `${groups.at(-1)?.month.replace("-", ".") ?? ""} — ${groups[0]?.month.replace("-", ".") ?? ""}`;
+---
+
+<BaseLayout
+	title="时间线 | Rray"
+	description="按月份排列的真实轨迹：GitHub 仓库、版本发布、开源 PR、技术文章与站点提交。"
+	active="timeline"
+>
+	<main id="main-content" class="page-shell timeline-shell" data-pagefind-ignore>
+		<div class="breadcrumbs"><a href="/">首页</a> / 时间线</div>
+		<header class="page-heading">
+			<div class="entry-meta"><span>轨迹</span><span>{all.length} 个节点 · {span}</span></div>
+			<h1>时间线</h1>
+			<p>
+				仓库、版本、PR 与文章的时间戳，按月份摊开。数据来自 GitHub REST API 与本站文章元数据；拿不到确切日期的事就不写日期。
+			</p>
+		</header>
+
+		<div class="timeline-filters" role="group" aria-label="按类型筛选时间线">
+			<button type="button" data-timeline-filter="all" class="is-active" aria-pressed="true">
+				全部 <span>{all.length}</span>
+			</button>
+			{kinds.map((kind) => (
+				<button type="button" data-timeline-filter={kind.key} aria-pressed="false">
+					{kind.label} <span>{all.filter((item) => item.kind === kind.key).length}</span>
+				</button>
+			))}
+		</div>
+
+		<div class="timeline" data-timeline>
+			{groups.map((group) => (
+				<section class="timeline__month" data-month={group.month}>
+					<h2>{monthLabel(group.month)} <span>{group.items.length}</span></h2>
+					<ol class="timeline__list">
+						{group.items.map((item) => (
+							<li class="timeline__item" data-kind={item.kind}>
+								<time datetime={item.date}>{item.date.slice(5).replace("-", ".")}</time>
+								<div class="timeline__card">
+									<div class="timeline__card-top">
+										<span class="timeline__kind" data-kind={item.kind}>{kindLabel(item.kind)}</span>
+										{item.repo && <span class="timeline__repo">{item.repo}</span>}
+									</div>
+									<a
+										class="timeline__title"
+										href={item.url}
+										{...(item.url.startsWith("http")
+											? { target: "_blank", rel: "noreferrer" }
+											: {})}
+									>
+										{item.title}
+									</a>
+									{item.detail && <p class="timeline__detail">{item.detail}</p>}
+								</div>
+							</li>
+						))}
+					</ol>
+				</section>
+			))}
+		</div>
+
+		<p class="timeline__source" data-pagefind-ignore>
+			数据抓取于 {fetched} · <a href={githubTimeline.source} target="_blank" rel="noreferrer">GitHub REST API</a>
+			。仓库与 PR 日期取 API 返回的 UTC 日期，可能与北京时间相差一天。
+		</p>
+	</main>
+
+	<script>
+		function setupTimeline() {
+			const root = document.querySelector<HTMLElement>("[data-timeline]");
+			if (!root || root.dataset.bound === "true") return;
+			root.dataset.bound = "true";
+
+			document.querySelectorAll<HTMLButtonElement>("[data-timeline-filter]").forEach((button) => {
+				button.addEventListener("click", () => {
+					const key = button.dataset.timelineFilter ?? "all";
+					document.querySelectorAll<HTMLButtonElement>("[data-timeline-filter]").forEach((item) => {
+						const active = item === button;
+						item.classList.toggle("is-active", active);
+						item.setAttribute("aria-pressed", String(active));
+					});
+					root.querySelectorAll<HTMLElement>(".timeline__item").forEach((item) => {
+						item.hidden = key !== "all" && item.dataset.kind !== key;
+					});
+					root.querySelectorAll<HTMLElement>(".timeline__month").forEach((section) => {
+						const visible = [...section.querySelectorAll<HTMLElement>(".timeline__item")].filter(
+							(item) => !item.hidden
+						).length;
+						section.hidden = visible === 0;
+					});
+				});
+			});
+		}
+
+		setupTimeline();
+		document.addEventListener("astro:page-load", setupTimeline);
+	</script>
+</BaseLayout>

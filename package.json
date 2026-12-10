@@ -6,7 +6,8 @@
     "dev": "astro dev --host 0.0.0.0",
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview --host 0.0.0.0",
-    "check": "astro check"
+    "check": "astro check",
+    "fetch:timeline": "node scripts/fetch-github-timeline.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

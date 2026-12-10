@@ -103,9 +103,12 @@ const year = new Date().getFullYear();
 			</div>
 		</div>
 		<script>
+			import { articles } from "../lib/articles";
+
 			type Theme = "dark" | "light";
 
 			const THEME_KEY = "theme";
+			const articleUrls = articles.map((article) => `/blog/${article.slug}/`);
 			const media = window.matchMedia("(prefers-color-scheme: light)");
 
 			function savedTheme(): Theme | null {
@@ -265,6 +268,118 @@ const year = new Date().getFullYear();
 					}
 				}
 
+				type Command = {
+					id: string;
+					label: string;
+					hint: string;
+					keywords: string;
+					run: (root: HTMLElement) => void;
+				};
+
+				const commands: Command[] = [
+					{
+						id: "theme",
+						label: "切换明暗主题",
+						hint: "切换后立即记住选择",
+						keywords: "theme dark light 主题 亮色 暗色",
+						run: () => {
+							const next: Theme = resolveTheme() === "light" ? "dark" : "light";
+							try {
+								localStorage.setItem(THEME_KEY, next);
+							} catch {}
+							applyTheme(next);
+						}
+					},
+					{
+						id: "random",
+						label: "随机读一篇",
+						hint: `从全部 ${articleUrls.length} 篇文章里等概率抽一篇`,
+						keywords: "random article 随机 文章 读一篇",
+						run: () => {
+							const url = articleUrls[Math.floor(Math.random() * articleUrls.length)];
+							if (url) window.location.href = url;
+						}
+					},
+					{
+						id: "timeline",
+						label: "前往时间线",
+						hint: "仓库、发布、PR 与文章的真实轨迹",
+						keywords: "timeline 时间线 轨迹 编年",
+						run: () => {
+							window.location.href = "/timeline/";
+						}
+					},
+					{
+						id: "help",
+						label: "查看快捷键",
+						hint: "在面板内列出所有可用按键",
+						keywords: "help shortcut keyboard 帮助 快捷键",
+						run: (root) => renderHelp(root)
+					}
+				];
+
+				function renderCommandList(root: HTMLElement, query: string) {
+					const list = root.querySelector<HTMLElement>("[data-search-results]");
+					const status = root.querySelector<HTMLElement>("[data-search-status]");
+					if (!list || !status) return;
+					const keyword = query.trimStart().slice(1).trim().toLocaleLowerCase();
+					const matched = commands.filter(
+						(command) => !keyword || `${command.label} ${command.keywords}`.toLocaleLowerCase().includes(keyword)
+					);
+					list.replaceChildren(
+						...matched.map((command, index) => {
+							const li = document.createElement("li");
+							const link = document.createElement("a");
+							// 不设 href：否则点击会改变 hash，触发 ClientRouter 软导航并重置面板状态
+							link.setAttribute("role", "button");
+							link.tabIndex = -1;
+							link.className = "search__command";
+							link.dataset.command = command.id;
+							const label = document.createElement("span");
+							label.className = "search__title";
+							label.textContent = command.label;
+							const hint = document.createElement("span");
+							hint.className = "search__hint";
+							hint.textContent = command.hint;
+							link.append(label, hint);
+							if (index === 0) link.classList.add("is-active");
+							li.append(link);
+							return li;
+						})
+					);
+					status.textContent = matched.length
+						? `${matched.length} 条命令 · ↑↓ 选择 · Enter 执行`
+						: "没有匹配的命令";
+				}
+
+				function renderHelp(root: HTMLElement) {
+					const list = root.querySelector<HTMLElement>("[data-search-results]");
+					const status = root.querySelector<HTMLElement>("[data-search-status]");
+					if (!list || !status) return;
+					const shortcuts: [string, string][] = [
+						["⌘/Ctrl + K", "打开或关闭面板"],
+						["/", "打开面板"],
+						["> 关键词", "进入命令模式"],
+						["↑ / ↓", "选择结果或命令"],
+						["Enter", "打开结果或执行命令"],
+						["Esc", "关闭面板"],
+						["Alt + ← / →", "前进 / 后退"]
+					];
+					list.replaceChildren(
+						...shortcuts.map(([key, description]) => {
+							const li = document.createElement("li");
+							li.className = "search__help";
+							const kbd = document.createElement("kbd");
+							kbd.textContent = key;
+							const text = document.createElement("span");
+							text.textContent = description;
+							li.append(kbd, text);
+							return li;
+						})
+					);
+					status.textContent = "快捷键 · 清空输入或按 Esc 返回";
+				}
+
 				function closeSearch() {
 					const root = document.querySelector<HTMLElement>("[data-search]");
 					if (!root || root.hidden) return;
@@ -276,6 +391,16 @@ const year = new Date().getFullYear();
 					const list = root.querySelector<HTMLElement>("[data-search-results]");
 					const status = root.querySelector<HTMLElement>("[data-search-status]");
 					if (!list || !status) return;
+					const field = root.querySelector<HTMLInputElement>("[data-search-input]");
+					if (field) {
+						field.placeholder = raw.trimStart().startsWith(">")
+							? "输入命令…（清空返回搜索）"
+							: "搜索文章与项目…";
+					}
+					if (raw.trimStart().startsWith(">")) {
+						renderCommandList(root, raw);
+						return;
+					}
 					const query = raw.trim();
 					if (!query) {
 						list.replaceChildren();
@@ -324,7 +449,8 @@ const year = new Date().getFullYear();
 						let timer: number | undefined;
 						input.addEventListener("input", () => {
 							window.clearTimeout(timer);
-							timer = window.setTimeout(() => void runSearch(root, input.value), 140);
+							if (input.value.trimStart().startsWith(">")) void runSearch(root, input.value);
+							else timer = window.setTimeout(() => void runSearch(root, input.value), 140);
 						});
 					}
 					input?.focus();
@@ -350,6 +476,21 @@ const year = new Date().getFullYear();
 					}
 					if (target?.closest("[data-search-close]")) {
 						closeSearch();
+						return;
+					}
+					const commandLink = target?.closest<HTMLAnchorElement>(
+						"[data-search] .search__results a[data-command]"
+					);
+					if (commandLink) {
+						event.preventDefault();
+						const id = commandLink.dataset.command;
+						const panel = document.querySelector<HTMLElement>("[data-search]");
+						if (id && panel) {
+							commands.find((command) => command.id === id)?.run(panel);
+							if (id !== "help") closeSearch();
+						} else {
+							closeSearch();
+						}
 						return;
 					}
 					if (target?.closest("[data-search] .search__results a")) closeSearch();
@@ -388,7 +529,13 @@ const year = new Date().getFullYear();
 						const active = root?.querySelector<HTMLAnchorElement>(".search__results a.is-active");
 						if (active) {
 							event.preventDefault();
-							window.location.href = active.href;
+							const id = active.dataset.command;
+							if (id && root) {
+								commands.find((command) => command.id === id)?.run(root);
+								if (id !== "help") closeSearch();
+							} else {
+								window.location.href = active.href;
+							}
 						}
 					}
 				});
