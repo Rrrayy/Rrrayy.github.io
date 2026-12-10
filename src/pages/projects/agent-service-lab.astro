@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectMetrics from "../../components/ProjectMetrics.astro";
 import { agentServiceProject } from "../../data/site";
 ---
 
@@ -7,7 +8,7 @@ import { agentServiceProject } from "../../data/site";
 	<main id="main-content" class="page-shell">
 		<div class="breadcrumbs"><a href="/">首页</a> / <a href="/projects/">项目</a> / Agent Service Lab</div>
 		<div class="detail-layout">
-		<article class="detail-main">
+		<article class="detail-main" data-pagefind-body>
 		<header class="page-heading">
 			<div class="entry-meta"><span>{agentServiceProject.category}</span><span>GitHub 公开仓库</span></div>
 			<h1>{agentServiceProject.name}</h1>
@@ -26,6 +27,10 @@ import { agentServiceProject } from "../../data/site";
 				<a href={agentServiceProject.readme} target="_blank" rel="noreferrer">阅读仓库 README 与测试说明</a>
 			</div>
 		</section>
+		<ProjectMetrics
+			items={[{ value: "61", unit: "项", label: "pytest 测试通过" }, { value: "2", unit: "种", label: "响应：结构化 JSON 与 SSE 事件流" }, { value: "6", unit: "类", label: "Provider 错误分层：网络 / HTTP / 认证 / 限流 / 上游 / 协议" }]}
+			note="测试通过说明代码路径与失败行为符合预期，不代表真实模型诊断准确率。"
+		/>
 		<div class="detail-content">
 			<h2>请求链路</h2>
 			<p>FastAPI 接收并校验请求，Diagnose Service 组织业务流程；Agent Loop 调用 Provider 并按需执行已注册工具，最终将模型输出解析为结构化诊断报告，再以 JSON 或 SSE 返回。</p>

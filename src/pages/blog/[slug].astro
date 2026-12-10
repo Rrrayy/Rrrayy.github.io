@@ -14,34 +14,138 @@ export async function getStaticPaths() {
 }
 
 const { entry, article } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+const outline = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+// 目录过长时只保留二级标题，避免侧栏变成一堵字墙
+const toc = outline.length > 24 ? outline.filter((heading) => heading.depth === 2) : outline;
 const currentIndex = sortedArticles.findIndex((item) => item.slug === article.slug);
 const olderArticle = sortedArticles[currentIndex + 1];
 const newerArticle = sortedArticles[currentIndex - 1];
 ---
 
 <BaseLayout title={`${article.title} | Rray`} description={article.summary} active="blog" article>
+	<div class="read-progress" aria-hidden="true"><i data-read-progress></i></div>
 	<main id="main-content" class="article-shell">
-		<div class="breadcrumbs"><a href="/blog/">全部文章</a> / {article.category}</div>
-		<header class="article-header">
-			<div class="entry-meta">
-				<a class="article-category" href={`/blog/category/${categorySlug(article.category)}/`}>{article.category}</a>
-				<time datetime={article.date.slice(0, 10)}>{articleDate(article.date)}</time>
-				<span>{article.word_count.toLocaleString("zh-CN")} 字</span>
-				<span>{article.reading_time} 分钟阅读</span>
+		<div class="article-layout">
+			<div class="article-main">
+				<div class="breadcrumbs"><a href="/blog/">全部文章</a> / {article.category}</div>
+				<header class="article-header">
+					<div class="entry-meta">
+						<a class="article-category" href={`/blog/category/${categorySlug(article.category)}/`}>{article.category}</a>
+						<time datetime={article.date.slice(0, 10)}>{articleDate(article.date)}</time>
+						<span>{article.word_count.toLocaleString("zh-CN")} 字</span>
+						<span>{article.reading_time} 分钟阅读</span>
+					</div>
+					<h1>{article.title}</h1>
+					<p class="article-summary">{article.summary}</p>
+					{article.prerequisite && <p class="article-prerequisite"><strong>前置知识</strong>{article.prerequisite}</p>}
+				</header>
+				<article class="article-body" data-pagefind-body><Content /></article>
+				<div class="article-end-links" aria-label="文章标签">
+					{article.tags.map((tag) => <a href={`/blog/tag/${tagSlug(tag)}/`}>{tag}</a>)}
+					<a href={article.csdn_url} target="_blank" rel="noreferrer">CSDN 原文</a>
+				</div>
+				<nav class="article-pagination" aria-label="切换文章">
+					{olderArticle ? <a href={`/blog/${olderArticle.slug}/`}><small>上一篇</small><strong>{olderArticle.title}</strong></a> : <span></span>}
+					{newerArticle ? <a href={`/blog/${newerArticle.slug}/`}><small>下一篇</small><strong>{newerArticle.title}</strong></a> : <span></span>}
+				</nav>
 			</div>
-			<h1>{article.title}</h1>
-			<p class="article-summary">{article.summary}</p>
-			{article.prerequisite && <p class="article-prerequisite"><strong>前置知识</strong>{article.prerequisite}</p>}
-		</header>
-		<article class="article-body"><Content /></article>
-		<div class="article-end-links" aria-label="文章标签">
-			{article.tags.map((tag) => <a href={`/blog/tag/${tagSlug(tag)}/`}>{tag}</a>)}
-			<a href={article.csdn_url} target="_blank" rel="noreferrer">CSDN 原文</a>
+
+			{toc.length > 1 && (
+				<aside class="article-toc" aria-label="本页目录">
+					<p class="article-toc__title">本页目录</p>
+					<nav>
+						{toc.map((heading) => (
+							<a
+								class:list={["article-toc__link", { "is-sub": heading.depth === 3 }]}
+								href={`#${heading.slug}`}
+								data-toc-target={heading.slug}
+							>
+								{heading.text}
+							</a>
+						))}
+					</nav>
+				</aside>
+			)}
 		</div>
-		<nav class="article-pagination" aria-label="切换文章">
-			{olderArticle ? <a href={`/blog/${olderArticle.slug}/`}><small>上一篇</small><strong>{olderArticle.title}</strong></a> : <span></span>}
-			{newerArticle ? <a href={`/blog/${newerArticle.slug}/`}><small>下一篇</small><strong>{newerArticle.title}</strong></a> : <span></span>}
-		</nav>
 	</main>
+
+	<script>
+		type ReaderWindow = Window & { __readCleanup?: () => void };
+
+		function setupReading() {
+			const body = document.querySelector<HTMLElement>(".article-body");
+			if (!body) return;
+
+			// 切页时清掉上一页的监听与观察器，避免叠加
+			(window as ReaderWindow).__readCleanup?.();
+
+			const shell = document.querySelector<HTMLElement>(".article-shell");
+			const bar = document.querySelector<HTMLElement>("[data-read-progress]");
+
+			const updateProgress = () => {
+				if (!bar || !shell) return;
+				const rect = shell.getBoundingClientRect();
+				const total = Math.max(rect.height - window.innerHeight * 0.6, 1);
+				const passed = Math.min(Math.max(-rect.top + 72, 0), total);
+				bar.style.transform = `scaleX(${(passed / total).toFixed(4)})`;
+			};
+
+			// 目录高亮：取「当前视口上方最近的小节」
+			const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc-target]")];
+			const headings = links
+				.map((link) => document.getElementById(link.dataset.tocTarget ?? ""))
+				.filter((node): node is HTMLElement => Boolean(node));
+			const updateActive = () => {
+				if (!headings.length) return;
+				let current = headings[0];
+				for (const heading of headings) {
+					if (heading.getBoundingClientRect().top <= 128) current = heading;
+				}
+				links.forEach((link) => link.classList.toggle("is-active", link.dataset.tocTarget === current.id));
+			};
+
+			const onScroll = () => {
+				updateProgress();
+				updateActive();
+			};
+			onScroll();
+			window.addEventListener("scroll", onScroll, { passive: true });
+			window.addEventListener("resize", onScroll);
+
+			(window as ReaderWindow).__readCleanup = () => {
+				window.removeEventListener("scroll", onScroll);
+				window.removeEventListener("resize", onScroll);
+			};
+
+			// 代码块复制
+			body.querySelectorAll<HTMLPreElement>("pre").forEach((pre) => {
+				const code = pre.querySelector("code");
+				if (!code || pre.querySelector(".copy-btn")) return;
+				const button = document.createElement("button");
+				button.type = "button";
+				button.className = "copy-btn";
+				button.textContent = "复制";
+				button.setAttribute("aria-label", "复制代码");
+				button.addEventListener("click", async () => {
+					try {
+						await navigator.clipboard.writeText(code.textContent ?? "");
+						button.textContent = "已复制";
+						button.classList.add("is-done");
+						window.setTimeout(() => {
+							button.textContent = "复制";
+							button.classList.remove("is-done");
+						}, 1600);
+					} catch {
+						button.textContent = "复制失败";
+						window.setTimeout(() => (button.textContent = "复制"), 1600);
+					}
+				});
+				pre.append(button);
+			});
+		}
+
+		setupReading();
+		document.addEventListener("astro:page-load", setupReading);
+	</script>
 </BaseLayout>

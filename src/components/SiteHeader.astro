@@ -9,7 +9,7 @@ const links = [
 ];
 ---
 
-<header class="site-header">
+<header class="site-header" data-pagefind-ignore>
 	<div class="wrap site-header__inner">
 		<a class="wordmark" href="/" aria-label="Rray 首页">Rray<span>.</span></a>
 		<nav class="site-nav" aria-label="主导航">
@@ -24,6 +24,20 @@ const links = [
 			))}
 		</nav>
 		<div class="header-tools">
+			<button class="icon-btn" type="button" data-search-open aria-label="站内搜索" title="搜索 (Ctrl/⌘ + K)">
+				<svg viewBox="0 0 24 24" aria-hidden="true">
+					<circle cx="10.5" cy="10.5" r="6" />
+					<path d="M15 15l4.5 4.5" />
+				</svg>
+			</button>
+			<div class="nav-history" aria-label="浏览历史">
+				<button class="icon-btn" type="button" data-history-back aria-label="后退" title="后退 (Alt + ←)">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6" /></svg>
+				</button>
+				<button class="icon-btn" type="button" data-history-forward aria-label="前进" title="前进 (Alt + →)">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6" /></svg>
+				</button>
+			</div>
 			<button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换主题">
 				<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
 					<circle cx="12" cy="12" r="4" />

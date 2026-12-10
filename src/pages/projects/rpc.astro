@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectMetrics from "../../components/ProjectMetrics.astro";
 import { rpcProject } from "../../data/site";
 ---
 
@@ -7,7 +8,7 @@ import { rpcProject } from "../../data/site";
 	<main id="main-content" class="page-shell">
 		<div class="breadcrumbs"><a href="/">首页</a> / <a href="/projects/">项目</a> / RPC</div>
 		<div class="detail-layout">
-		<article class="detail-main">
+		<article class="detail-main" data-pagefind-body>
 		<header class="page-heading">
 			<div class="entry-meta"><span>{rpcProject.category}</span><span>核心项目</span></div>
 			<h1>{rpcProject.name}</h1>
@@ -23,6 +24,10 @@ import { rpcProject } from "../../data/site";
 			</dl>
 			<div class="project-links"><a href={rpcProject.repository} target="_blank" rel="noreferrer">查看 GitHub 源码</a></div>
 		</section>
+		<ProjectMetrics
+			items={[{ value: "~15K", unit: "QPS", label: "本机同步压测的单次观测" }, { value: "4", unit: "层链路", label: "传输 · 序列化 · 服务发现 · 连接复用" }, { value: "TCP", unit: "长连接", label: "连接池复用与请求 ID 异步回调" }]}
+			note="QPS 绑定具体机器、构建参数与测试版本，不作为通用性能结论。"
+		/>
 		<div class="detail-content">
 			<h2>调用链路</h2>
 			<p>调用方通过服务名选择节点，连接池复用 TCP 长连接，Protobuf 编解码请求与响应；服务端将请求分发到目标方法并返回结果。ZooKeeper 负责服务注册与节点变化通知。</p>

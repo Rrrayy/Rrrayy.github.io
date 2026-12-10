@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectMetrics from "../../components/ProjectMetrics.astro";
 import { jobDesk } from "../../data/site";
 ---
 
@@ -7,7 +8,7 @@ import { jobDesk } from "../../data/site";
 	<main id="main-content" class="page-shell">
 		<div class="breadcrumbs"><a href="/">首页</a> / 应用</div>
 		<div class="detail-layout">
-		<article class="detail-main">
+		<article class="detail-main" data-pagefind-body>
 		<header class="page-heading">
 			<p class="eyebrow">应用 · 本地优先 · {jobDesk.releaseVersion}</p>
 			<h1>{jobDesk.name}</h1>
@@ -23,6 +24,10 @@ import { jobDesk } from "../../data/site";
 				<a href={jobDesk.repository} target="_blank" rel="noreferrer">查看 GitHub 源码</a>
 			</div>
 		</section>
+		<ProjectMetrics
+			items={[{ value: "11", unit: "个", label: "招聘源：含央国企与主流招聘平台" }, { value: "12", unit: "套", label: "技术岗位简历模板" }, { value: "3", unit: "种", label: "运行方式：Windows 便携版 / Ubuntu 包 / 源码" }]}
+			note="数量对应 v3.4.2 Release 与仓库 README。"
+		/>
 		<div class="detail-content">
 			<h2>主要功能</h2>
 			<ul>

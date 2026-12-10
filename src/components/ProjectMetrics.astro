@@ -1,0 +1,21 @@
+---
+type Metric = {
+	value: string;
+	unit?: string;
+	label: string;
+};
+
+const { items, note } = Astro.props as { items: Metric[]; note?: string };
+---
+
+<section class="metrics" aria-label="结果与指标">
+	<div class="metrics__grid">
+		{items.map((item) => (
+			<div class="metric">
+				<div class="metric__value">{item.value}{item.unit && <span>{item.unit}</span>}</div>
+				<p class="metric__label">{item.label}</p>
+			</div>
+		))}
+	</div>
+	{note && <p class="metrics__note">{note}</p>}
+</section>

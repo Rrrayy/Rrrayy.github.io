@@ -1,0 +1,76 @@
+---
+// EvidenceOps 的单次 Run 生命周期。手写 SVG，颜色全部走站点令牌。
+---
+
+<figure class="flow">
+	<div class="flow__scroll">
+		<svg
+			viewBox="0 0 720 232"
+			role="img"
+			aria-labelledby="flow-title flow-desc"
+			xmlns="http://www.w3.org/2000/svg"
+		>
+			<title id="flow-title">EvidenceOps 的单次 Run 流程</title>
+			<desc id="flow-desc">
+				请求进入 Run 编排，Agent Loop 调用受控只读工具，工具结果写入运行证据，再生成诊断报告并进入人工语义审核。
+			</desc>
+
+			<defs>
+				<marker
+					id="flow-arrow"
+					viewBox="0 0 10 10"
+					refX="9"
+					refY="5"
+					markerWidth="7"
+					markerHeight="7"
+					orient="auto-start-reverse"
+				>
+					<path d="M0 0 L10 5 L0 10 Z" fill="var(--faint)"></path>
+				</marker>
+			</defs>
+
+			<g class="flow__edges">
+				<line x1="112" y1="62" x2="140" y2="62" marker-end="url(#flow-arrow)"></line>
+				<line x1="270" y1="62" x2="298" y2="62" marker-end="url(#flow-arrow)"></line>
+				<line
+					x1="432"
+					y1="62"
+					x2="460"
+					y2="62"
+					marker-start="url(#flow-arrow)"
+					marker-end="url(#flow-arrow)"
+				></line>
+				<path d="M367 84 L367 146" marker-end="url(#flow-arrow)"></path>
+				<line x1="447" y1="172" x2="476" y2="172" marker-end="url(#flow-arrow)"></line>
+				<line x1="592" y1="172" x2="612" y2="172" marker-end="url(#flow-arrow)"></line>
+			</g>
+
+			<g class="flow__nodes">
+				<rect x="24" y="40" width="88" height="44" rx="8"></rect>
+				<rect x="144" y="40" width="126" height="44" rx="8"></rect>
+				<rect x="302" y="40" width="130" height="44" rx="8"></rect>
+				<rect x="464" y="40" width="160" height="44" rx="8"></rect>
+
+				<rect x="287" y="150" width="160" height="44" rx="8" class="is-evidence"></rect>
+				<rect x="480" y="150" width="112" height="44" rx="8"></rect>
+				<rect x="616" y="150" width="104" height="44" rx="8"></rect>
+			</g>
+
+			<g class="flow__labels">
+				<text x="68" y="67">请求</text>
+				<text x="207" y="67">Run 编排</text>
+				<text x="367" y="67">Agent Loop</text>
+				<text x="544" y="67">受控只读工具</text>
+
+				<text x="367" y="177">Evidence 归档</text>
+				<text x="536" y="177">诊断报告</text>
+				<text x="668" y="177">人工审核</text>
+			</g>
+
+			<text class="flow__hint" x="378" y="118">同一 Run 内</text>
+		</svg>
+	</div>
+	<figcaption>
+		一次 Run 的执行路径：工具结果先落成证据，报告只能引用本次 Run 归档的证据；人工审核的结论回写到同一条事件流。
+	</figcaption>
+</figure>
