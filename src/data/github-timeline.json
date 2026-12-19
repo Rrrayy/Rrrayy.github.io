@@ -1,8 +1,16 @@
 {
-	"fetchedAt": "2026-12-10T08:39:22.438Z",
+	"fetchedAt": "2026-12-19T11:59:31.000Z",
 	"source": "https://api.github.com/users/Rrrayy",
 	"user": "Rrrayy",
 	"items": [
+		{
+			"date": "2026-12-19",
+			"kind": "pr",
+			"title": "nlohmann/json PR #6256 合入",
+			"detail": "JSON Patch 单操作路径对长键使用 std::string_view 透明查找。33 字符键基准：GCC 与 Clang 耗时降低 22.8%，MSVC 降低 19.2%。",
+			"url": "https://github.com/nlohmann/json/pull/6256",
+			"repo": "nlohmann/json"
+		},
 		{
 			"date": "2026-12-10",
 			"kind": "commit",

@@ -17,13 +17,30 @@ export const profile = {
 export const openSource = {
 	repo: "apache/trafficserver",
 	org: "Apache Traffic Server",
+	namespace: "apache",
+	name: "trafficserver",
 	title: "两个事件系统修复合并进 v11.0.0",
 	detail: "Apache 顶级项目，C++ 缓存代理服务器。修复涉及事件系统调度路径，已随 v11.0.0 发布。",
+	label: "Apache 顶级项目",
+	version: "merged · v11.0.0",
 	pulls: [
 		{ id: "#14230", url: "https://github.com/apache/trafficserver/pull/14230" },
 		{ id: "#14232", url: "https://github.com/apache/trafficserver/pull/14232" }
 	]
 };
+
+export const additionalContributions = [
+	{
+		repo: "nlohmann/json",
+		namespace: "nlohmann",
+		name: "json",
+		title: "JSON Patch 长键查找性能优化",
+		detail: "单操作 JSON Patch 对长键采用透明 string_view 查找，避免创建临时字符串。33 字符键场景下，CI 基准显示 GCC 与 Clang 快 22.8%，MSVC 快 19.2%。",
+		label: "C++ JSON library",
+		version: "merged · 2026-12-19",
+		pulls: [{ id: "#6256", url: "https://github.com/nlohmann/json/pull/6256" }]
+	}
+];
 
 /**
  * 首页项目列表：顺序 = 重要程度。

@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import JobDeskPreview from "../components/JobDeskPreview.astro";
 import avatar from "../assets/avatar.jpg";
-import { allProjects, featuredWork, now, openSource, profile, stack } from "../data/site";
+import { additionalContributions, allProjects, featuredWork, now, openSource, profile, stack } from "../data/site";
 import { sortedArticles, articleDate } from "../lib/articles";
 
 const latestArticles = sortedArticles.slice(0, 5);
@@ -57,7 +57,7 @@ const latestArticles = sortedArticles.slice(0, 5);
 						<div><dt>坐标</dt><dd>{profile.location}</dd></div>
 						<div><dt>文章</dt><dd>{sortedArticles.length} 篇技术笔记</dd></div>
 						<div><dt>项目</dt><dd>{allProjects.length} 个公开项目</dd></div>
-						<div><dt>开源</dt><dd>{openSource.pulls.length} 个 PR 合入 ATS</dd></div>
+						<div><dt>开源</dt><dd>{openSource.pulls.length + additionalContributions.reduce((total, item) => total + item.pulls.length, 0)} 个 PR 合入上游</dd></div>
 						<div><dt>状态</dt><dd><span class="status-mark">开发 2048 AI 小游戏</span></dd></div>
 					</dl>
 					<p class="profile-card__note">{profile.shortBio}</p>
@@ -118,23 +118,45 @@ const latestArticles = sortedArticles.slice(0, 5);
 				<article class="oss-card reveal">
 					<div class="oss-card__main">
 						<p class="oss-card__repo">
-							<a href="https://github.com/apache/trafficserver" target="_blank" rel="noreferrer">
-								apache / <b>trafficserver</b>
+							<a href={`https://github.com/${openSource.repo}`} target="_blank" rel="noreferrer">
+								{openSource.namespace} / <b>{openSource.name}</b>
 							</a>
 						</p>
 						<h3 class="oss-card__title">{openSource.title}</h3>
 						<p class="oss-card__meta">{openSource.detail}</p>
 					</div>
 					<div class="oss-card__side">
-						<span class="oss-card__repo-label">Apache 顶级项目</span>
+						<span class="oss-card__repo-label">{openSource.label}</span>
 						<div class="oss-card__pulls">
 							{openSource.pulls.map((pull) => (
 								<a class="tag" href={pull.url} target="_blank" rel="noreferrer">PR {pull.id}</a>
 							))}
 						</div>
-						<span class="oss-card__version">merged · v11.0.0</span>
+						<span class="oss-card__version">{openSource.version}</span>
 					</div>
 				</article>
+				{additionalContributions.map((contribution) => (
+					<article class="oss-card reveal">
+						<div class="oss-card__main">
+							<p class="oss-card__repo">
+								<a href={`https://github.com/${contribution.repo}`} target="_blank" rel="noreferrer">
+									{contribution.namespace} / <b>{contribution.name}</b>
+								</a>
+							</p>
+							<h3 class="oss-card__title">{contribution.title}</h3>
+							<p class="oss-card__meta">{contribution.detail}</p>
+						</div>
+						<div class="oss-card__side">
+							<span class="oss-card__repo-label">{contribution.label}</span>
+							<div class="oss-card__pulls">
+								{contribution.pulls.map((pull) => (
+									<a class="tag" href={pull.url} target="_blank" rel="noreferrer">PR {pull.id}</a>
+								))}
+							</div>
+							<span class="oss-card__version">{contribution.version}</span>
+						</div>
+					</article>
+				))}
 				<p class="oss-note reveal">
 					另有 <b>job-desk</b>、<b>RPC</b>、<b>Cache System</b> 与
 					<b>Study-Lang-family</b> 等公开仓库，均已开源在 GitHub。
